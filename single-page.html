@@ -67,44 +67,44 @@
 
 /* ============================================================
    :root tokens — design-system.html と同一（コピー元の真実は本体側）
-   light の面は castle 1b0d1139（2026-11-18）の配色へ合わせる。
+   色は Agents Light / Dark を基準に、読みやすさも考慮する。
    ============================================================ */
 :root {
   color-scheme: light dark;
 
   /* surfaces */
-  --bg:        #FDFDF7;
-  --bg-alt:    #F8F8F2;
+  --bg:        #FCFCFC;
+  --bg-alt:    #F4F4F5;
   --bg-elev:   #FFFFFF;
   --bg-code:   #FFFFFF;
-  --separator: #DEDED9;
+  --separator: #E4E4E7;
   --hairline:  rgba(0, 0, 0, 0.12);
 
-  /* text */
-  --text:   #1D1D1F;
-  --text-2: #66666B;   /* WCAG AA: secondary running text ≥4.5:1（bg-alt/bg-code 上でも） */
-  --text-3: #747479;   /* WCAG AA: meta / ラベル ≥4.5:1（旧 #86868B は白地 3.6:1 で不足） */
+  /* text — 補助文字は薄い面の上でも読みやすい濃さにする */
+  --text:   #18181B;
+  --text-2: #696972;
+  --text-3: #6C6C76;
 
-  /* tint = リンク・アクセント (Apple blue) */
-  --tint:            #0066CC;
-  --tint-fill:       #0071E3;
-  --tint-fill-hover: #0077ED;
+  /* tint — リンクと塗りつぶしボタン */
+  --tint:            #1B4ED8;
+  --tint-fill:       #1B4ED8;
+  --tint-fill-hover: #153DB0;
   --on-tint:         #FFFFFF;
 
-  /* status */
-  --green:  #008009;
-  --orange: #B25000;
-  --red:    #D70000;   /* WCAG AA: aside-warning のティント地でも AA を満たすよう #E30000 から微調整 */
-  --purple: #6846C7;
+  /* status — 緑と橙は薄いバッジ上でも読みやすい濃さにする */
+  --green:  #006D4B;
+  --orange: #A84100;
+  --red:    #C10007;
+  --purple: #A800B7;
 
   /* syntax — Xcode default light */
-  --syn-k: #AD3DA4;
-  --syn-t: #703DAA;
-  --syn-s: #D12F1B;
-  --syn-n: #272AD8;
-  --syn-c: #707F8C;
-  --syn-f: #4B21B0;
-  --syn-d: #03638C;
+  --syn-k: #AD3DA4;   /* keyword */
+  --syn-t: #703DAA;   /* type */
+  --syn-s: #D12F1B;   /* string */
+  --syn-n: #272AD8;   /* number */
+  --syn-c: #697782;   /* comment */
+  --syn-f: #4B21B0;   /* function */
+  --syn-d: #03638C;   /* declaration */
 
   /* type */
   --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
@@ -157,22 +157,23 @@
 /* ---- dark values（auto: OS 追従。手動 light 指定時は無効） ---- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:        #181818;
-    --bg-alt:    #1B1E24;
-    --bg-elev:   #252932;
-    --bg-code:   #1A1D23;
-    --separator: #333842;
+    --bg:        #000000;
+    --bg-alt:    #0A0A0A;
+    --bg-elev:   #111111;
+    --bg-code:   #101010;
+    --separator: #262626;   /* 黒い背景でも境界が見えるよう Ghostty の分割線に合わせる */
     --hairline:  rgba(255, 255, 255, 0.14);
-    /* 漆黒から少し浮かせた surface ladder と muted text で、長時間読んでも疲れにくくする。 */
-    --text:   #D0D3D8;
-    --text-2: #9EA3AA;
-    --text-3: #8B9098;   /* WCAG AA: bg-elev 上でも ≥4.5:1（旧 #858A92 は 4.19:1 で不足） */
-    --tint:   #4A94DC;
-    --green:  #86D7A3;
-    --orange: #E2BE5A;
-    --red:    #E88980;
-    --purple: #C2A3E5;
-    --code-weight: 400; /* SF Mono には実体の 500 があるが、UDEV Gothic に落ちる環境と重み感を揃えるため 400 固定 */
+    --text:   #F5F5F5;
+    --text-2: #A1A1A1;
+    --text-3: #8F8F8F;
+    --tint:            #51A2FF;   /* リンクは面の上で読みやすい Agents の情報色 */
+    --tint-fill:       #346BF1;
+    --tint-fill-hover: #2755CA;
+    --green:  #00D492;
+    --orange: #FFB900;
+    --red:    #FF6467;
+    --purple: #ED6AFF;
+    --code-weight: 400;
     --syn-k: #E06A9F; --syn-t: #C7A8E8; --syn-s: #E77668; --syn-n: #C8BA74;
     --syn-c: #7C8791; --syn-f: #A174D4; --syn-d: #5FC6E6;
     --sh-1:    0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.5);
@@ -182,22 +183,23 @@
 }
 /* ---- dark values（手動指定）。上のブロックと同値を維持すること ---- */
 :root[data-theme="dark"] {
-  --bg:        #181818;
-  --bg-alt:    #1B1E24;
-  --bg-elev:   #252932;
-  --bg-code:   #1A1D23;
-  --separator: #333842;
+  --bg:        #000000;
+  --bg-alt:    #0A0A0A;
+  --bg-elev:   #111111;
+  --bg-code:   #101010;
+  --separator: #262626;   /* 黒い背景でも境界が見えるよう Ghostty の分割線に合わせる */
   --hairline:  rgba(255, 255, 255, 0.14);
-  /* 漆黒から少し浮かせた surface ladder と muted text で、長時間読んでも疲れにくくする。 */
-  --text:   #D0D3D8;
-  --text-2: #9EA3AA;
-  --text-3: #8B9098;   /* WCAG AA: bg-elev 上でも ≥4.5:1（旧 #858A92 は 4.19:1 で不足） */
-  --tint:   #4A94DC;
-  --green:  #86D7A3;
-  --orange: #E2BE5A;
-  --red:    #E88980;
-  --purple: #C2A3E5;
-  --code-weight: 400; /* SF Mono には実体の 500 があるが、UDEV Gothic に落ちる環境と重み感を揃えるため 400 固定 */
+  --text:   #F5F5F5;
+  --text-2: #A1A1A1;
+  --text-3: #8F8F8F;
+  --tint:            #51A2FF;   /* リンクは面の上で読みやすい Agents の情報色 */
+  --tint-fill:       #346BF1;
+  --tint-fill-hover: #2755CA;
+  --green:  #00D492;
+  --orange: #FFB900;
+  --red:    #FF6467;
+  --purple: #ED6AFF;
+  --code-weight: 400;
   --syn-k: #E06A9F; --syn-t: #C7A8E8; --syn-s: #E77668; --syn-n: #C8BA74;
   --syn-c: #7C8791; --syn-f: #A174D4; --syn-d: #5FC6E6;
   --sh-1:    0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.5);
@@ -555,7 +557,7 @@ ol.steps ul li, ol.steps ol li { margin: 4px 0; line-height: 1.55; }
       調査レポートや仕様書を 1 枚で公開するときのテンプレート。
     </p>
     <div class="meta">
-      <span><strong>Base</strong> Toshi Design System v0.11.0</span>
+      <span><strong>Base</strong> Toshi Design System v0.12.0</span>
       <span><strong>構成</strong> 1 カラム · 最大 1040px</span>
       <span><strong>Nav</strong> フローティングメニューのみ</span>
     </div>

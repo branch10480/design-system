@@ -61,46 +61,44 @@
 }
 
 /* ============================================================
-   :root tokens — Apple Developer Documentation flavored
-   参照: swift-docc-render (Apple docs の実レンダラー) の
-   $base-colors + developer.apple.com のマーケティングトークン。
-   light の面は castle 1b0d1139（2026-11-18）の配色へ合わせる。
+   :root tokens — Agents Light / Dark の配色を基準にする。
+   リンクや補助文字、明るい面上のステータス色は読みやすさを優先して調整。
    light の値を :root に、dark の値を下の 2 ブロックに置く。
    ============================================================ */
 :root {
   color-scheme: light dark;
 
   /* surfaces */
-  --bg:        #FDFDF7;
-  --bg-alt:    #F8F8F2;   /* セクション地・セグメント地（背景へ黒 2% を合成） */
-  --bg-elev:   #FFFFFF;   /* カード・パネル */
-  --bg-code:   #FFFFFF;   /* コードリスティング（背景から一段浮かせる） */
-  --separator: #DEDED9;
+  --bg:        #FCFCFC;
+  --bg-alt:    #F4F4F5;
+  --bg-elev:   #FFFFFF;
+  --bg-code:   #FFFFFF;
+  --separator: #E4E4E7;
   --hairline:  rgba(0, 0, 0, 0.12);
 
-  /* text */
-  --text:   #1D1D1F;
-  --text-2: #66666B;   /* WCAG AA: secondary running text ≥4.5:1（bg-alt/bg-code 上でも） */
-  --text-3: #747479;   /* WCAG AA: meta / ラベル ≥4.5:1（旧 #86868B は白地 3.6:1 で不足） */
+  /* text — 補助文字は薄い面の上でも読みやすい濃さにする */
+  --text:   #18181B;
+  --text-2: #696972;
+  --text-3: #6C6C76;
 
-  /* tint = リンク・アクセント (Apple blue) */
-  --tint:            #0066CC;
-  --tint-fill:       #0071E3;   /* filled button */
-  --tint-fill-hover: #0077ED;
+  /* tint — リンクと塗りつぶしボタン */
+  --tint:            #1B4ED8;
+  --tint-fill:       #1B4ED8;
+  --tint-fill-hover: #153DB0;
   --on-tint:         #FFFFFF;
 
-  /* status */
-  --green:  #008009;   /* Beta */
-  --orange: #B25000;   /* Deprecated */
-  --red:    #D70000;   /* Warning / Error（aside-warning のティント地でも AA を満たすよう #E30000 から微調整） */
-  --purple: #6846C7;   /* Experiment / Important */
+  /* status — 緑と橙は薄いバッジ上でも読みやすい濃さにする */
+  --green:  #006D4B;
+  --orange: #A84100;
+  --red:    #C10007;
+  --purple: #A800B7;
 
-  /* syntax — Xcode default light (swift-docc-render より) */
+  /* syntax — Xcode default light */
   --syn-k: #AD3DA4;   /* keyword */
   --syn-t: #703DAA;   /* type */
   --syn-s: #D12F1B;   /* string */
   --syn-n: #272AD8;   /* number */
-  --syn-c: #707F8C;   /* comment */
+  --syn-c: #697782;   /* comment */
   --syn-f: #4B21B0;   /* function */
   --syn-d: #03638C;   /* declaration */
 
@@ -160,22 +158,23 @@
 /* ---- dark values（auto: OS 追従。手動 light 指定時は無効） ---- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:        #181818;
-    --bg-alt:    #1B1E24;
-    --bg-elev:   #252932;
-    --bg-code:   #1A1D23;
-    --separator: #333842;
+    --bg:        #000000;
+    --bg-alt:    #0A0A0A;
+    --bg-elev:   #111111;
+    --bg-code:   #101010;
+    --separator: #262626;   /* 黒い背景でも境界が見えるよう Ghostty の分割線に合わせる */
     --hairline:  rgba(255, 255, 255, 0.14);
-    /* 漆黒から少し浮かせた surface ladder と muted text で、長時間読んでも疲れにくくする。 */
-    --text:   #D0D3D8;
-    --text-2: #9EA3AA;
-    --text-3: #8B9098;   /* WCAG AA: bg-elev 上でも ≥4.5:1（旧 #858A92 は 4.19:1 で不足） */
-    --tint:   #4A94DC;
-    --green:  #86D7A3;
-    --orange: #E2BE5A;
-    --red:    #E88980;
-    --purple: #C2A3E5;
-    --code-weight: 400; /* SF Mono には実体の 500 があるが、UDEV Gothic に落ちる環境と重み感を揃えるため 400 固定 */
+    --text:   #F5F5F5;
+    --text-2: #A1A1A1;
+    --text-3: #8F8F8F;
+    --tint:            #51A2FF;   /* リンクは面の上で読みやすい Agents の情報色 */
+    --tint-fill:       #346BF1;
+    --tint-fill-hover: #2755CA;
+    --green:  #00D492;
+    --orange: #FFB900;
+    --red:    #FF6467;
+    --purple: #ED6AFF;
+    --code-weight: 400;
     --syn-k: #E06A9F; --syn-t: #C7A8E8; --syn-s: #E77668; --syn-n: #C8BA74;
     --syn-c: #7C8791; --syn-f: #A174D4; --syn-d: #5FC6E6;
     --sh-1:    0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.5);
@@ -185,22 +184,23 @@
 }
 /* ---- dark values（手動指定）。上のブロックと同値を維持すること ---- */
 :root[data-theme="dark"] {
-  --bg:        #181818;
-  --bg-alt:    #1B1E24;
-  --bg-elev:   #252932;
-  --bg-code:   #1A1D23;
-  --separator: #333842;
+  --bg:        #000000;
+  --bg-alt:    #0A0A0A;
+  --bg-elev:   #111111;
+  --bg-code:   #101010;
+  --separator: #262626;   /* 黒い背景でも境界が見えるよう Ghostty の分割線に合わせる */
   --hairline:  rgba(255, 255, 255, 0.14);
-  /* 漆黒から少し浮かせた surface ladder と muted text で、長時間読んでも疲れにくくする。 */
-  --text:   #D0D3D8;
-  --text-2: #9EA3AA;
-  --text-3: #8B9098;   /* WCAG AA: bg-elev 上でも ≥4.5:1（旧 #858A92 は 4.19:1 で不足） */
-  --tint:   #4A94DC;
-  --green:  #86D7A3;
-  --orange: #E2BE5A;
-  --red:    #E88980;
-  --purple: #C2A3E5;
-  --code-weight: 400; /* SF Mono には実体の 500 があるが、UDEV Gothic に落ちる環境と重み感を揃えるため 400 固定 */
+  --text:   #F5F5F5;
+  --text-2: #A1A1A1;
+  --text-3: #8F8F8F;
+  --tint:            #51A2FF;   /* リンクは面の上で読みやすい Agents の情報色 */
+  --tint-fill:       #346BF1;
+  --tint-fill-hover: #2755CA;
+  --green:  #00D492;
+  --orange: #FFB900;
+  --red:    #FF6467;
+  --purple: #ED6AFF;
+  --code-weight: 400;
   --syn-k: #E06A9F; --syn-t: #C7A8E8; --syn-s: #E77668; --syn-n: #C8BA74;
   --syn-c: #7C8791; --syn-f: #A174D4; --syn-d: #5FC6E6;
   --sh-1:    0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.5);
@@ -350,10 +350,10 @@ a.cat-card:hover { transform: translateY(-4px) scale(1.005); box-shadow: var(--s
   color: var(--on-tint);
 }
 .cat-card .icon svg { width: 24px; height: 24px; }
-.icon-blue   { background: linear-gradient(135deg, #0A84FF, #0055CC); }
-.icon-purple { background: linear-gradient(135deg, #BF5AF2, #6846C7); }
-.icon-green  { background: linear-gradient(135deg, #30D158, #008850); }
-.icon-orange { background: linear-gradient(135deg, #FF9F0A, #C93400); }
+.icon-blue   { background: linear-gradient(135deg, #51A2FF, #1B4ED8); }
+.icon-purple { background: linear-gradient(135deg, #ED6AFF, #A800B7); }
+.icon-green  { background: linear-gradient(135deg, #00D492, #006D4B); }
+.icon-orange { background: linear-gradient(135deg, #FFB900, #A84100); }
 .cat-card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
 .cat-card p  { margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: var(--text-2); flex: 1; }
 .cat-card .more {
@@ -594,9 +594,9 @@ a.topic-card {
 }
 a.topic-card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); text-decoration: none; }
 .topic-card .thumb { height: 96px; display: flex; align-items: center; justify-content: center; color: var(--on-tint); }
-.thumb-blue   { background: linear-gradient(135deg, #0A84FF, #0040DD); }
-.thumb-purple { background: linear-gradient(135deg, #DA8FFF, #6846C7); }
-.thumb-green  { background: linear-gradient(135deg, #6BD089, #007D4E); }
+.thumb-blue   { background: linear-gradient(135deg, #51A2FF, #1B4ED8); }
+.thumb-purple { background: linear-gradient(135deg, #ED6AFF, #A800B7); }
+.thumb-green  { background: linear-gradient(135deg, #00D492, #006D4B); }
 .topic-card .thumb svg { width: 34px; height: 34px; }
 .topic-card .tc-body { padding: 14px 16px 16px; }
 .topic-card h4 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
@@ -854,25 +854,20 @@ ul.linklist a .chev { color: var(--text-3); }
   padding: 18px;
 }
 .tone-sample.old .stage {
-  background: #000000;
-  color: #D3D3D8;
-}
-.tone-sample.new .stage {
-  background: #0B0D10;
-  color: #D0D3D8;
-}
-.tone-sample.raised .stage {
   background: #181818;
   color: #D0D3D8;
+}
+.tone-sample.new .stage {
+  background: #000000;
+  color: #F5F5F5;
 }
 .tone-sample .panel {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--r-sm);
   padding: 14px;
 }
-.tone-sample.old .panel { background: #1D1D1F; }
-.tone-sample.new .panel { background: #202329; }
-.tone-sample.raised .panel { background: #252932; }
+.tone-sample.old .panel { background: #252932; }
+.tone-sample.new .panel { background: #111111; }
 .tone-sample h4 {
   color: inherit;
   margin: 0 0 8px;
@@ -884,9 +879,8 @@ ul.linklist a .chev { color: var(--text-3); }
   font-size: 13px;
   line-height: 1.55;
 }
-.tone-sample.old p { color: #A1A1A6; }
-.tone-sample.new p { color: #9EA3AA; }
-.tone-sample.raised p { color: #9EA3AA; }
+.tone-sample.old p { color: #9EA3AA; }
+.tone-sample.new p { color: #A1A1A1; }
 .tone-sample .tone-meta {
   padding: 9px 12px;
   font-family: var(--font-mono);
@@ -940,7 +934,7 @@ ul.linklist a .chev { color: var(--text-3); }
   border-radius: var(--r-lg);
   min-height: 150px;
   padding: 20px 0;
-  background: linear-gradient(120deg, #0A84FF, #BF5AF2 45%, #FF9F0A);
+  background: linear-gradient(120deg, #51A2FF, #ED6AFF 45%, #FFB900);
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
@@ -1005,7 +999,7 @@ ul.linklist a .chev { color: var(--text-3); }
 <!-- ============================ Home ============================ -->
 <main class="page is-active" data-page="home">
   <section class="hero">
-    <p class="eyebrow">Design System · v0.11.0</p>
+    <p class="eyebrow">Design System · v0.12.0</p>
     <h1>ドキュメントのための、<br>静かなデザインシステム。</h1>
     <p class="abstract">
       Apple Developer Documentation のデザイン言語をベースにした、
@@ -1082,7 +1076,7 @@ ul.linklist a .chev { color: var(--text-3); }
       </div>
       <div class="feature">
         <h3>Apple Docs の語彙</h3>
-        <p>swift-docc-render のカラーパレットと developer.apple.com のレイアウト語彙（eyebrow / abstract / aside / availability）を踏襲。</p>
+        <p>developer.apple.com のレイアウト語彙（eyebrow / abstract / aside / availability）を踏襲。配色は Agents と Ghostty に合わせる。</p>
       </div>
     </div>
   </section>
@@ -1115,59 +1109,50 @@ ul.linklist a .chev { color: var(--text-3); }
 
     <section class="doc-section" id="foundations--colors" data-sec="colors" data-title="カラー">
       <h2>カラー</h2>
-      <p class="lede">Apple Developer Documentation の実トークン（swift-docc-render）をベースにした 15 色。ライトの面は castle の 2026-11-18 の配色に揃え、背景を <code class="inline">#FDFDF7</code>、補助面を <code class="inline">#F8F8F2</code>、カードとコード枠を白にする。文字・操作色・構文色・ダークの値は維持する。</p>
+      <p class="lede">Agents と Ghostty の配色に合わせたトークン。ライトの背景は <code class="inline">#FCFCFC</code>、ダークは <code class="inline">#000000</code>。補助文字やリンク、ライトの緑と橙は、文字の読みやすさを保つために調整している。</p>
       <p class="demo-label">Surfaces</p>
       <div class="demo swatch-grid">
-        <div class="swatch"><div class="chip" style="background:var(--bg)"></div><div class="meta"><span class="name">--bg</span><span class="vals">#FDFDF7 / #181818</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--bg-alt)"></div><div class="meta"><span class="name">--bg-alt</span><span class="vals">#F8F8F2 / #1B1E24</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--bg-elev)"></div><div class="meta"><span class="name">--bg-elev</span><span class="vals">#FFFFFF / #252932</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--bg-code)"></div><div class="meta"><span class="name">--bg-code</span><span class="vals">#FFFFFF / #1A1D23</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--separator)"></div><div class="meta"><span class="name">--separator</span><span class="vals">#DEDED9 / #333842</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bg)"></div><div class="meta"><span class="name">--bg</span><span class="vals">#FCFCFC / #000000</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bg-alt)"></div><div class="meta"><span class="name">--bg-alt</span><span class="vals">#F4F4F5 / #0A0A0A</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bg-elev)"></div><div class="meta"><span class="name">--bg-elev</span><span class="vals">#FFFFFF / #111111</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bg-code)"></div><div class="meta"><span class="name">--bg-code</span><span class="vals">#FFFFFF / #101010</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--separator)"></div><div class="meta"><span class="name">--separator</span><span class="vals">#E4E4E7 / #262626</span></div></div>
       </div>
       <p class="demo-label">Dark Tone Before / After</p>
       <div class="tone-compare">
         <div class="tone-sample old">
           <div class="stage">
             <div class="panel">
-              <h4>Before: Pure black</h4>
-              <p>背景を完全な黒に置き、本文とカードが強く浮く設定。OLED 感は強いが、長時間読むと目の緊張が残りやすい。</p>
-            </div>
-          </div>
-          <div class="tone-meta">#000000 / #1D1D1F / #D3D3D8</div>
-        </div>
-        <div class="tone-sample new">
-          <div class="stage">
-            <div class="panel">
-              <h4>Option: Softened black</h4>
-              <p>背景を少し浮かせ、surface の段差を保ったまま本文の発光感を抑える設定。読み物向けの標準 dark。</p>
-            </div>
-          </div>
-          <div class="tone-meta">#0B0D10 / #202329 / #D0D3D8</div>
-        </div>
-        <div class="tone-sample raised">
-          <div class="stage">
-            <div class="panel">
-              <h4>Adopted: Raised black</h4>
-              <p>採用値。黒さよりも面の安定感を優先し、長文・コード・表を読むときの緊張を軽くする標準 dark。</p>
+              <h4>Before: Raised black</h4>
+              <p>以前の配色。背景とカードを黒から少し明るくし、文字を落ち着いた色にしていた。</p>
             </div>
           </div>
           <div class="tone-meta">#181818 / #252932 / #D0D3D8</div>
         </div>
+        <div class="tone-sample new">
+          <div class="stage">
+            <div class="panel">
+              <h4>After: Agents Dark</h4>
+              <p>現在の配色。黒い背景とわずかに明るいカード、明るい本文を Agents と Ghostty に合わせる。</p>
+            </div>
+          </div>
+          <div class="tone-meta">#000000 / #111111 / #F5F5F5</div>
+        </div>
       </div>
       <p class="demo-label">Text</p>
       <div class="demo swatch-grid">
-        <div class="swatch"><div class="chip" style="background:var(--text)"></div><div class="meta"><span class="name">--text</span><span class="vals">#1D1D1F / #D0D3D8</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--text-2)"></div><div class="meta"><span class="name">--text-2</span><span class="vals">#66666B / #9EA3AA</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--text-3)"></div><div class="meta"><span class="name">--text-3</span><span class="vals">#747479 / #8B9098</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--text)"></div><div class="meta"><span class="name">--text</span><span class="vals">#18181B / #F5F5F5</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--text-2)"></div><div class="meta"><span class="name">--text-2</span><span class="vals">#696972 / #A1A1A1</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--text-3)"></div><div class="meta"><span class="name">--text-3</span><span class="vals">#6C6C76 / #8F8F8F</span></div></div>
       </div>
       <p class="demo-label">Tint &amp; Status</p>
       <div class="demo swatch-grid">
-        <div class="swatch"><div class="chip" style="background:var(--tint)"></div><div class="meta"><span class="name">--tint</span><span class="vals">#0066CC / #4A94DC</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--tint-fill)"></div><div class="meta"><span class="name">--tint-fill</span><span class="vals">#0071E3 / #0071E3</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--green)"></div><div class="meta"><span class="name">--green</span><span class="vals">#008009 / #86D7A3</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="meta"><span class="name">--orange</span><span class="vals">#B25000 / #E2BE5A</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--red)"></div><div class="meta"><span class="name">--red</span><span class="vals">#D70000 / #E88980</span></div></div>
-        <div class="swatch"><div class="chip" style="background:var(--purple)"></div><div class="meta"><span class="name">--purple</span><span class="vals">#6846C7 / #C2A3E5</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--tint)"></div><div class="meta"><span class="name">--tint</span><span class="vals">#1B4ED8 / #51A2FF</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--tint-fill)"></div><div class="meta"><span class="name">--tint-fill</span><span class="vals">#1B4ED8 / #346BF1</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--green)"></div><div class="meta"><span class="name">--green</span><span class="vals">#006D4B / #00D492</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="meta"><span class="name">--orange</span><span class="vals">#A84100 / #FFB900</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--red)"></div><div class="meta"><span class="name">--red</span><span class="vals">#C10007 / #FF6467</span></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--purple)"></div><div class="meta"><span class="name">--purple</span><span class="vals">#A800B7 / #ED6AFF</span></div></div>
       </div>
       <h3>使い分け</h3>
       <ul class="linklist">
@@ -1291,7 +1276,7 @@ ul.linklist a .chev { color: var(--text-3); }
           <div class="thumb thumb-blue">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="14.5" r="5"/></svg>
           </div>
-          <div class="tc-body"><h4>カラートークン</h4><p>15 色のパレットとライト / ダークの対応表。</p></div>
+          <div class="tc-body"><h4>カラートークン</h4><p>14 色のパレットとライト / ダークの対応表。</p></div>
         </a>
         <a class="topic-card" href="#/components/code">
           <div class="thumb thumb-purple">
@@ -1597,9 +1582,9 @@ ul.linklist a .chev { color: var(--text-3); }
 <pre class="listing"><span class="c">/* 1. :root のトークン一式（light）と
    2. dark の 2 ブロック（@media + [data-theme="dark"]）を必ずセットでコピー */</span>
 <span class="d">:root</span> {
-  <span class="k">--bg</span>: <span class="s">#FDFDF7</span>;
-  <span class="k">--text</span>: <span class="s">#1D1D1F</span>;
-  <span class="k">--tint</span>: <span class="s">#0066CC</span>;
+  <span class="k">--bg</span>: <span class="s">#FCFCFC</span>;
+  <span class="k">--text</span>: <span class="s">#18181B</span>;
+  <span class="k">--tint</span>: <span class="s">#1B4ED8</span>;
   <span class="c">/* …以下トークン一式 */</span>
 }</pre>
       <div class="aside aside-important"><p class="aside-label">重要</p><p>dark ブロックを片方だけコピーすると、手動トグルか OS 追従のどちらかが壊れる。<strong>3 ブロック（:root / @media dark / [data-theme=dark]）は常にセット</strong>で扱う。</p></div>
@@ -1638,6 +1623,7 @@ ul.linklist a .chev { color: var(--text-3); }
       <table class="params">
         <thead><tr><th>バージョン</th><th>日付</th><th>変更</th></tr></thead>
         <tbody>
+          <tr><td class="param">v0.12.0</td><td class="type">2026-12-09</td><td>Agents / Ghostty のライト・ダーク配色に合わせ、背景・文字・操作色・ステータス色を更新。リンク、補助文字、ライトの緑と橙は読みやすさを考慮して調整した。色見本と single-page テンプレートも同期。</td></tr>
           <tr><td class="param">v0.11.0</td><td class="type">2026-11-19</td><td>ライトの面を castle の <code class="inline">1b0d1139</code>（2026-11-18）に合わせた。背景は <code class="inline">#FDFDF7</code>、補助面は <code class="inline">#F8F8F2</code>、境界は <code class="inline">#DEDED9</code> / 黒12%。カード・パネルは白を維持し、コード枠も白へ変更。文字・操作色・ステータス・構文色・ダークのトークン・フォントは変更していない。本体と <code class="inline">single-page.html</code>、色見本、コピー用サンプルを同期した。ダーク比較見本の見出しは見本内の文字色を継承する。表示確認で見つかった既存の崩れも修正し、スマートフォンではナビを 2 段、本文と文字見本を 1 カラムにする。表は <code class="inline">.table-wrap</code> 内だけ横スクロールし、長いインラインコードとマテリアル見本も狭い幅で欠けないようにした。</td></tr>
           <tr><td class="param">v0.10.0</td><td class="type">2026-09-16</td><td><strong>見出し以外のフォントサイズを 1pt 上げた</strong>。v0.8.0 の一律 90% 縮小で本文系が小さすぎたため、Headline 以下のテキストトークンと UI ラベル・コンポーネント内テキストだけを底上げする。換算ルールは「<strong>.5 は整数へ切り上げてから +1px</strong>」で、結果として <code class="inline">.5</code> 刻みは全廃され整数だけの尺度になる。代表値は 15.5→17 / 14.5→16 / 13.5→15 / 12.5→14 / 12→13 / 11.5→13 / 11→12 / 10→11px。本文（<code class="inline">body</code> / <code class="inline">.doc-section p</code>）は 13.5→<strong>15px</strong>、リード文（<code class="inline">.doc-header .abstract</code>）は 15.5→<strong>17px</strong>、コードブロック（<code class="inline">pre.listing</code>）は 12.5→<strong>14px</strong>（<code class="inline">.ba-grid</code> 変種は 11.5→13px）、テーブルと mono も 12.5→14px。<strong>据え置きは型スケールの Title 以上だけ</strong> — hero <code class="inline">clamp(31px, 4.7vw, 47px)</code> / <code class="inline">.doc-header h1</code> <code class="inline">clamp(29px, 4.1vw, 40px)</code> / <code class="inline">h2</code> 25px / Title 3 19px / <code class="inline">.doc-section h3</code> 17px。⚠️ 逆に <strong>Headline(15.5px) と本文スケールに置かれた小ラベル h4 は見出し扱いしない</strong>（<code class="inline">.feature h3</code> 15.5→17 / <code class="inline">.topic-card h4</code> 14.5→16 / <code class="inline">.tone-sample h4</code> 13.5→15 / <code class="inline">.dodont h4</code> 12.5→14）。据え置くと本文 15px と同サイズか下回り、<code class="inline">.dodont h4</code> は本文 li より小さくなって階層が逆転するため。<code class="inline">em</code> 相対指定（<code class="inline">code.inline</code> の <code class="inline">0.92em</code>）と SVG の <code class="inline">font-size</code> 属性（viewBox スケール）は v0.8.0 と同じく据え置きで、色・余白・字間・行間は変更していない。</td></tr>
           <tr><td class="param">v0.9.0</td><td class="type">2026-09-03</td><td>mono フォントの第一候補を <strong>Apple SF Mono</strong> へ移行（<code class="inline">--font-mono</code> の先頭）。⚠️ SF Mono は Apple のフォントライセンス上 woff2 として再配布・改変ができないため <strong>woff2 は同梱せず system stack として参照</strong>するのみで、同梱フォントは従来どおり UDEV Gothic 35LG のまま変更していない。並び順は <code class="inline">"SF Mono"</code> →（SF Mono インストール済み Mac で確実に効く）<code class="inline">ui-monospace</code> →（Safari / WebKit ではこれが SF Mono に解決されるため未インストール Mac でも SF Mono で描ける。ただし Chrome on macOS の <code class="inline">ui-monospace</code> は Menlo に解決されるため <code class="inline">"SF Mono"</code> を 1 番手に置く意味がある）<code class="inline">"SFMono-Regular"</code> → <strong>UDEV Gothic 35LG</strong>（SF Mono は日本語グリフを持たないため和文は per-glyph fallback でここが拾い、SF Mono 未インストール環境では欧文もここが担う）→ <code class="inline">Menlo</code> 以降（macOS 標準の最終保険）の順。<code class="inline">--code-weight</code> は 400 のまま変更していない（SF Mono には実体の Medium(500) があるが、UDEV Gothic に落ちる環境との重み感を揃えるため）。背景として、castle（個人 dotfiles）側で Ghostty / cmux / Orca / VS Code / Xcode / Codex.app のコードフォントを SF Mono へ統一したのに合わせた変更。</td></tr>
