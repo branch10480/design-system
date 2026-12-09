@@ -350,10 +350,10 @@ a.cat-card:hover { transform: translateY(-4px) scale(1.005); box-shadow: var(--s
   color: var(--on-tint);
 }
 .cat-card .icon svg { width: 24px; height: 24px; }
-.icon-blue   { background: linear-gradient(135deg, #51A2FF, #1B4ED8); }
-.icon-purple { background: linear-gradient(135deg, #ED6AFF, #A800B7); }
-.icon-green  { background: linear-gradient(135deg, #00D492, #006D4B); }
-.icon-orange { background: linear-gradient(135deg, #FFB900, #A84100); }
+.icon-blue   { background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 75%, var(--bg-elev)), var(--tint-fill)); }
+.icon-purple { background: linear-gradient(135deg, color-mix(in srgb, var(--purple) 75%, var(--bg-elev)), var(--purple)); }
+.icon-green  { background: linear-gradient(135deg, color-mix(in srgb, var(--green) 75%, var(--bg-elev)), var(--green)); }
+.icon-orange { background: linear-gradient(135deg, color-mix(in srgb, var(--orange) 75%, var(--bg-elev)), var(--orange)); }
 .cat-card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
 .cat-card p  { margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: var(--text-2); flex: 1; }
 .cat-card .more {
@@ -594,9 +594,9 @@ a.topic-card {
 }
 a.topic-card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); text-decoration: none; }
 .topic-card .thumb { height: 96px; display: flex; align-items: center; justify-content: center; color: var(--on-tint); }
-.thumb-blue   { background: linear-gradient(135deg, #51A2FF, #1B4ED8); }
-.thumb-purple { background: linear-gradient(135deg, #ED6AFF, #A800B7); }
-.thumb-green  { background: linear-gradient(135deg, #00D492, #006D4B); }
+.thumb-blue   { background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 75%, var(--bg-elev)), var(--tint-fill)); }
+.thumb-purple { background: linear-gradient(135deg, color-mix(in srgb, var(--purple) 75%, var(--bg-elev)), var(--purple)); }
+.thumb-green  { background: linear-gradient(135deg, color-mix(in srgb, var(--green) 75%, var(--bg-elev)), var(--green)); }
 .topic-card .thumb svg { width: 34px; height: 34px; }
 .topic-card .tc-body { padding: 14px 16px 16px; }
 .topic-card h4 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
@@ -934,7 +934,7 @@ ul.linklist a .chev { color: var(--text-3); }
   border-radius: var(--r-lg);
   min-height: 150px;
   padding: 20px 0;
-  background: linear-gradient(120deg, #51A2FF, #ED6AFF 45%, #FFB900);
+  background: linear-gradient(120deg, var(--tint), var(--purple) 45%, var(--orange));
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
