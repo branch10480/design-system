@@ -999,7 +999,7 @@ ul.linklist a .chev { color: var(--text-3); }
 <!-- ============================ Home ============================ -->
 <main class="page is-active" data-page="home">
   <section class="hero">
-    <p class="eyebrow">Design System · v0.12.0</p>
+    <p class="eyebrow">Design System · v0.13.0</p>
     <h1>ドキュメントのための、<br>静かなデザインシステム。</h1>
     <p class="abstract">
       Apple Developer Documentation のデザイン言語をベースにした、
@@ -1045,7 +1045,7 @@ ul.linklist a .chev { color: var(--text-3); }
           </svg>
         </div>
         <h3>Patterns</h3>
-        <p>ページヘッダ、ナビゲーション、2 カラムレイアウト、フローティングメニュー、シングルページ、フッター。画面の組み立て方。</p>
+        <p>ページヘッダ、ナビゲーション、2 カラムレイアウト、フローティングメニュー、イラスト版とフォーマル版のシングルページ、フッター。画面の組み立て方。</p>
         <span class="more">詳しく見る&nbsp;›<span class="count">6 セクション</span></span>
       </a>
       <a class="cat-card" href="#/guidelines">
@@ -1529,15 +1529,30 @@ ul.linklist a .chev { color: var(--text-3); }
       <div class="aside aside-note"><p class="aside-label">注記</p><p>メニューの素材は <code class="inline">--sh-menu</code> + blur マテリアル。コンテンツの上に「浮いている」ことを影で示す。</p></div>
     </section>
 
-    <section class="doc-section" id="patterns--single-page" data-sec="single-page" data-title="シングルページ">
-      <h2>シングルページ</h2>
-      <p class="lede">ヘッダーナビもサイドバーもない、コンテンツ + フローティングメニューだけの 1 ページ構成。調査レポートや仕様書を 1 枚で公開するときはこちらを使う。</p>
+    <section class="doc-section" id="patterns--illustrated" data-sec="illustrated" data-title="イラスト版">
+      <h2>イラスト版</h2>
+      <p class="lede">説明資料の標準パターン。冒頭の一枚絵と短い結論で全体を伝え、各節の図やイラストで「何がどう変わるか」を見せる。</p>
+      <ul class="linklist">
+        <li><a href="illustrated.html"><span>イラスト版を開く　読書会の案内</span><span class="chev">›</span></a></li>
+      </ul>
+      <ol class="steps">
+        <li><div><strong>結論を絵にする。</strong> 題材に合う人物や道具を描き、同じ役割には同じ色と形を使う。</div></li>
+        <li><div><strong>具体例で見せる。</strong> 順序には時間軸、変化には同じ場面の切り替え、選択肢には絵と短い説明を使う。</div></li>
+        <li><div><strong>理由は段落で説明する。</strong> 図から読み取りにくい背景や判断の理由を短く書く。読み手に届く文面の例は本文と分けて示す。</div></li>
+        <li><div><strong>補足は折りたたむ。</strong> 判断に必要な注意点は常に見せ、詳しい根拠や例外は開いて読めるようにする。</div></li>
+      </ol>
+      <p>テンプレート内の SVG と作例は題材に合わせて差し替える。説明文と操作には共通トークンを使い、挿絵の色は専用の CSS 変数にまとめている。</p>
+    </section>
+
+    <section class="doc-section" id="patterns--single-page" data-sec="single-page" data-title="フォーマル版">
+      <h2>フォーマル版（シングルページ）</h2>
+      <p class="lede">ヘッダーナビもサイドバーもない、コンテンツ + フローティングメニューだけの 1 ページ構成。硬めの資料やイラストを使わない説明に向く。</p>
       <p>
         テンプレートは <a href="single-page.html">single-page.html</a>。トークン・UDEV Gothic 35LG・コードのコピー UI・テーマトグルは本体と完全に共通で、
         違いはナビゲーション構造だけ。ルーターを持たないため、素のアンカーリンク（<code class="inline">#section-id</code>）でセクションへ直リンクできる。
       </p>
       <ul class="linklist">
-        <li><a href="single-page.html"><span>single-page.html — テンプレートを開く</span><span class="chev">›</span></a></li>
+        <li><a href="single-page.html"><span>フォーマル版を開く　single-page.html</span><span class="chev">›</span></a></li>
       </ul>
       <div class="aside aside-tip"><p class="aside-label">ヒント</p><p>新しいレポートを作るときは single-page.html をコピーして、各 <code class="inline">.doc-section</code> の <code class="inline">id</code> / <code class="inline">data-title</code> / 本文を差し替えるだけ。フローティングメニューは自動で追従する。</p></div>
     </section>
@@ -1623,6 +1638,7 @@ ul.linklist a .chev { color: var(--text-3); }
       <table class="params">
         <thead><tr><th>バージョン</th><th>日付</th><th>変更</th></tr></thead>
         <tbody>
+          <tr><td class="param">v0.13.0</td><td class="type">2026-12-23</td><td>説明用のイラスト版を追加。従来のシングルページはフォーマル版として同じファイルとリンクで利用できる。</td></tr>
           <tr><td class="param">v0.12.0</td><td class="type">2026-12-09</td><td>Agents / Ghostty のライト・ダーク配色に合わせ、背景・文字・操作色・ステータス色を更新。リンク、補助文字、ライトの緑と橙は読みやすさを考慮して調整した。色見本と single-page テンプレートも同期。</td></tr>
           <tr><td class="param">v0.11.0</td><td class="type">2026-11-19</td><td>ライトの面を castle の <code class="inline">1b0d1139</code>（2026-11-18）に合わせた。背景は <code class="inline">#FDFDF7</code>、補助面は <code class="inline">#F8F8F2</code>、境界は <code class="inline">#DEDED9</code> / 黒12%。カード・パネルは白を維持し、コード枠も白へ変更。文字・操作色・ステータス・構文色・ダークのトークン・フォントは変更していない。本体と <code class="inline">single-page.html</code>、色見本、コピー用サンプルを同期した。ダーク比較見本の見出しは見本内の文字色を継承する。表示確認で見つかった既存の崩れも修正し、スマートフォンではナビを 2 段、本文と文字見本を 1 カラムにする。表は <code class="inline">.table-wrap</code> 内だけ横スクロールし、長いインラインコードとマテリアル見本も狭い幅で欠けないようにした。</td></tr>
           <tr><td class="param">v0.10.0</td><td class="type">2026-09-16</td><td><strong>見出し以外のフォントサイズを 1pt 上げた</strong>。v0.8.0 の一律 90% 縮小で本文系が小さすぎたため、Headline 以下のテキストトークンと UI ラベル・コンポーネント内テキストだけを底上げする。換算ルールは「<strong>.5 は整数へ切り上げてから +1px</strong>」で、結果として <code class="inline">.5</code> 刻みは全廃され整数だけの尺度になる。代表値は 15.5→17 / 14.5→16 / 13.5→15 / 12.5→14 / 12→13 / 11.5→13 / 11→12 / 10→11px。本文（<code class="inline">body</code> / <code class="inline">.doc-section p</code>）は 13.5→<strong>15px</strong>、リード文（<code class="inline">.doc-header .abstract</code>）は 15.5→<strong>17px</strong>、コードブロック（<code class="inline">pre.listing</code>）は 12.5→<strong>14px</strong>（<code class="inline">.ba-grid</code> 変種は 11.5→13px）、テーブルと mono も 12.5→14px。<strong>据え置きは型スケールの Title 以上だけ</strong> — hero <code class="inline">clamp(31px, 4.7vw, 47px)</code> / <code class="inline">.doc-header h1</code> <code class="inline">clamp(29px, 4.1vw, 40px)</code> / <code class="inline">h2</code> 25px / Title 3 19px / <code class="inline">.doc-section h3</code> 17px。⚠️ 逆に <strong>Headline(15.5px) と本文スケールに置かれた小ラベル h4 は見出し扱いしない</strong>（<code class="inline">.feature h3</code> 15.5→17 / <code class="inline">.topic-card h4</code> 14.5→16 / <code class="inline">.tone-sample h4</code> 13.5→15 / <code class="inline">.dodont h4</code> 12.5→14）。据え置くと本文 15px と同サイズか下回り、<code class="inline">.dodont h4</code> は本文 li より小さくなって階層が逆転するため。<code class="inline">em</code> 相対指定（<code class="inline">code.inline</code> の <code class="inline">0.92em</code>）と SVG の <code class="inline">font-size</code> 属性（viewBox スケール）は v0.8.0 と同じく据え置きで、色・余白・字間・行間は変更していない。</td></tr>

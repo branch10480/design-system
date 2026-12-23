@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>イラスト版テンプレート｜読書会の案内</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const browserTheme = () =>
+          window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        const applyResolved = (theme) => {
+          root.dataset.theme = theme === "dark" ? "dark" : "light";
+          root.dataset.themeMode = "auto";
+        };
+        try {
+          const mode = localStorage.getItem("tds-theme") || "auto";
+          if (mode === "light" || mode === "dark") {
+            root.dataset.theme = mode;
+            root.dataset.themeMode = mode;
+            return;
+          }
+          applyResolved(browserTheme());
+        } catch {}
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+
+        /* surfaces */
+        --bg: #fcfcfc;
+        --bg-alt: #f4f4f5;
+        --bg-elev: #ffffff;
+        --bg-code: #ffffff;
+        --separator: #e4e4e7;
+        --hairline: rgba(0, 0, 0, 0.12);
+
+        /* text — 補助文字は薄い面の上でも読みやすい濃さにする */
+        --text: #18181b;
+        --text-2: #696972;
+        --text-3: #6c6c76;
+
+        /* tint — リンクと塗りつぶしボタン */
+        --tint: #1b4ed8;
+        --tint-fill: #1b4ed8;
+        --tint-fill-hover: #153db0;
+        --on-tint: #ffffff;
+
+        /* status — 緑と橙は薄いバッジ上でも読みやすい濃さにする */
+        --green: #006d4b;
+        --orange: #a84100;
+        --red: #c10007;
+        --purple: #a800b7;
+
+        /* syntax — Xcode default light */
+        --syn-k: #ad3da4; /* keyword */
+        --syn-t: #703daa; /* type */
+        --syn-s: #d12f1b; /* string */
+        --syn-n: #272ad8; /* number */
+        --syn-c: #697782; /* comment */
+        --syn-f: #4b21b0; /* function */
+        --syn-d: #03638c; /* declaration */
+
+        /* type */
+        --font-text:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Hiragino Sans",
+          "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+        --font-display:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Hiragino Sans",
+          "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+        --font-mono: "PlemolJP Console NF", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+        --code-weight: 400;
+
+        /* radius */
+        --r-pill: 980px;
+        --r-xl: 18px;
+        --r-lg: 14px;
+        --r-md: 10px;
+        --r-sm: 6px;
+
+        /* elevation */
+        --sh-1: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06);
+        --sh-2: 0 11px 34px rgba(0, 0, 0, 0.14);
+        --sh-menu: 0 10px 40px rgba(0, 0, 0, 0.18);
+
+        /* layout */
+        --doc-max: 1040px; /* コンテンツの最大幅（本文の行長は measure で別途制限） */
+        --otp-w: 210px; /* フローティングメニューの幅 */
+        --otp-reserve: calc(var(--otp-w) + 48px); /* 右端に空けておく帯（メニュー幅 + 左右 24px） */
+      }
+
+      /* ---- dark values（auto: OS 追従。手動 light 指定時は無効） ---- */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #000000;
+          --bg-alt: #0a0a0a;
+          --bg-elev: #111111;
+          --bg-code: #101010;
+          --separator: #262626; /* 黒い背景でも境界が見えるよう Ghostty の分割線に合わせる */
+          --hairline: rgba(255, 255, 255, 0.14);
+          --text: #f5f5f5;
+          --text-2: #a1a1a1;
+          --text-3: #8f8f8f;
+          --tint: #51a2ff; /* リンクは面の上で読みやすい Agents の情報色 */
+          --tint-fill: #346bf1;
+          --tint-fill-hover: #2755ca;
+          --green: #00d492;
+          --orange: #ffb900;
+          --red: #ff6467;
+          --purple: #ed6aff;
+          --code-weight: 400;
+          --syn-k: #e06a9f;
+          --syn-t: #c7a8e8;
+          --syn-s: #e77668;
+          --syn-n: #c8ba74;
+          --syn-c: #7c8791;
+          --syn-f: #a174d4;
+          --syn-d: #5fc6e6;
+          --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.5);
+          --sh-2: 0 11px 34px rgba(0, 0, 0, 0.6);
+          --sh-menu: 0 10px 40px rgba(0, 0, 0, 0.7);
+        }
+      }
+      /* ---- dark values（手動指定）。上のブロックと同値を維持すること ---- */
+      :root[data-theme="dark"] {
+        --bg: #000000;
+        --bg-alt: #0a0a0a;
+        --bg-elev: #111111;
+        --bg-code: #101010;
+        --separator: #262626; /* 黒い背景でも境界が見えるよう Ghostty の分割線に合わせる */
+        --hairline: rgba(255, 255, 255, 0.14);
+        --text: #f5f5f5;
+        --text-2: #a1a1a1;
+        --text-3: #8f8f8f;
+        --tint: #51a2ff; /* リンクは面の上で読みやすい Agents の情報色 */
+        --tint-fill: #346bf1;
+        --tint-fill-hover: #2755ca;
+        --green: #00d492;
+        --orange: #ffb900;
+        --red: #ff6467;
+        --purple: #ed6aff;
+        --code-weight: 400;
+        --syn-k: #e06a9f;
+        --syn-t: #c7a8e8;
+        --syn-s: #e77668;
+        --syn-n: #c8ba74;
+        --syn-c: #7c8791;
+        --syn-f: #a174d4;
+        --syn-d: #5fc6e6;
+        --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.5);
+        --sh-2: 0 11px 34px rgba(0, 0, 0, 0.6);
+        --sh-menu: 0 10px 40px rgba(0, 0, 0, 0.7);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+
+      /* ============================================================
+   Base
+   ============================================================ */
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-text);
+        font-size: 15px;
+        line-height: 1.47;
+        letter-spacing: -0.022em;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--tint);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        color: var(--text);
+      }
+      code,
+      pre {
+        font-family: var(--font-mono);
+        letter-spacing: 0;
+      }
+
+      /* ============================================================
+   Article — 1 カラムのコンテンツ
+   ============================================================ */
+      /* コンテンツは中央寄せなので、左右対称に --otp-reserve のぶんを空けると
+   右端のフローティングメニューに被らない。本文の行長は measure で別に抑える。 */
+      .article {
+        max-width: min(var(--doc-max), calc(100vw - 2 * var(--otp-reserve)));
+        margin: 0 auto;
+        padding: 64px 22px 120px;
+      }
+
+      .doc-header {
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .eyebrow {
+        font-size: 14px;
+        color: var(--text-2);
+        margin: 0 0 10px;
+        font-weight: 500;
+      }
+      .doc-header h1 {
+        margin: 0;
+        font-size: clamp(29px, 4.1vw, 40px);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.1;
+      }
+      .doc-header .abstract {
+        margin: 14px 0 0;
+        font-size: 17px;
+        color: var(--text-2);
+        line-height: 1.45;
+        max-width: 62ch;
+      }
+      .meta {
+        display: flex;
+        gap: 8px 18px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+        font-size: 12px;
+        color: var(--text-3);
+      }
+      .meta strong {
+        color: var(--text-2);
+        font-weight: 500;
+      }
+
+      .doc-section {
+        padding: 44px 0 8px;
+        scroll-margin-top: 24px;
+      }
+      .doc-section + .doc-section {
+        border-top: 1px solid var(--hairline);
+        margin-top: 36px;
+      }
+      .doc-section h2 {
+        font-size: 25px;
+        font-weight: 600;
+        letter-spacing: -0.012em;
+        margin: 0 0 8px;
+      }
+      .doc-section h3 {
+        font-size: 17px;
+        font-weight: 600;
+        margin: 32px 0 10px;
+      }
+      .doc-section p {
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      /* measure（1 行の文字数）はコンテンツ幅そのもので担保する。ブロックごとに max-width を
+   変えると右端が要素ごとにズレるため、段落・リスト・テーブル・コード・図はすべて同じ幅で
+   右端を揃える。行長を詰めたいときは --doc-max だけを調整する。
+   例外は h1 直下の abstract のみ（リード文は 1 ブロックだけ短くても不自然に見えない）。 */
+      .doc-section p.lede {
+        color: var(--text-2);
+        font-size: 15px;
+        margin-top: 0;
+      }
+
+      /* ============================================================
+   Theme toggle — ナビがないので右上にフローティング配置
+   ============================================================ */
+      .theme-toggle {
+        position: fixed;
+        top: 16px;
+        right: 24px;
+        z-index: 50;
+        font: 500 12px var(--font-text);
+        color: var(--text-2);
+        background: color-mix(in srgb, var(--bg-elev) 78%, transparent);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border: 1px solid var(--hairline);
+        border-radius: var(--r-pill);
+        padding: 5px 14px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: var(--sh-1);
+        transition:
+          color 120ms,
+          border-color 120ms;
+      }
+      .theme-toggle:hover {
+        color: var(--text);
+        border-color: var(--separator);
+      }
+      .theme-toggle .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--tint);
+      }
+      @media (max-width: 1239px) {
+        .theme-toggle {
+          right: 20px;
+        }
+      }
+
+      /* ============================================================
+   Floating in-page menu（このパターンの主役）
+   ============================================================ */
+      .otp {
+        position: fixed;
+        right: 24px;
+        top: 64px;
+        width: var(--otp-w);
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+        background: color-mix(in srgb, var(--bg-elev) 78%, transparent);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border: 1px solid var(--hairline);
+        border-radius: var(--r-lg);
+        box-shadow: var(--sh-menu);
+        padding: 14px 6px 10px;
+        z-index: 40;
+      }
+      .otp .otp-title {
+        font: 600 11px var(--font-text);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-3);
+        padding: 0 12px 8px;
+      }
+      .otp a {
+        display: block;
+        font-size: 13px;
+        color: var(--text-2);
+        padding: 5px 12px;
+        border-radius: var(--r-sm);
+        transition:
+          color 120ms,
+          background 120ms;
+      }
+      .otp a:hover {
+        color: var(--text);
+        background: var(--bg-alt);
+        text-decoration: none;
+      }
+      .otp a.is-current {
+        color: var(--tint);
+        font-weight: 600;
+      }
+
+      /* 狭い画面: 右下のフローティングボタン + ポップオーバー */
+      .fab {
+        display: none;
+      }
+      @media (max-width: 1239px) {
+        /* メニューが右下のボタンに移るので、右端の帯を空けておく必要がなくなる */
+        :root {
+          --otp-reserve: 0px;
+        }
+        .otp {
+          display: none;
+        }
+        .fab {
+          display: flex;
+          position: fixed;
+          right: 20px;
+          bottom: 24px;
+          z-index: 60;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          align-items: center;
+          justify-content: center;
+          background: var(--tint-fill);
+          color: var(--on-tint);
+          border: none;
+          cursor: pointer;
+          box-shadow: var(--sh-menu);
+        }
+        .fab svg {
+          width: 22px;
+          height: 22px;
+        }
+      }
+      .fab-panel {
+        display: none;
+        position: fixed;
+        right: 20px;
+        bottom: 86px;
+        z-index: 60;
+        width: min(260px, calc(100vw - 40px));
+        max-height: 55vh;
+        overflow-y: auto;
+        background: color-mix(in srgb, var(--bg-elev) 86%, transparent);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border: 1px solid var(--hairline);
+        border-radius: var(--r-lg);
+        box-shadow: var(--sh-menu);
+        padding: 14px 6px 10px;
+      }
+      .fab-panel.is-open {
+        display: block;
+      }
+      .fab-panel .otp-title {
+        font: 600 11px var(--font-text);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-3);
+        padding: 0 12px 8px;
+      }
+      .fab-panel a {
+        display: block;
+        font-size: 14px;
+        color: var(--text-2);
+        padding: 8px 12px;
+        border-radius: var(--r-sm);
+      }
+      .fab-panel a:hover {
+        background: var(--bg-alt);
+        color: var(--text);
+        text-decoration: none;
+      }
+      .fab-panel a.is-current {
+        color: var(--tint);
+        font-weight: 600;
+      }
+      :root {
+        --ink: #192f4b;
+        --blue: #538bff;
+        --paper: #fffef9;
+        --cream: #ffdfb8;
+        --mint: #76e1bc;
+        --peach: #ff9570;
+        --gold: #ffcf52;
+        --sky: #c4e4ff;
+        --ok: #077551;
+        --wash: color-mix(in srgb, var(--blue) 16%, var(--bg));
+        --pale: color-mix(in srgb, var(--tint) 6%, var(--bg-elev));
+        --sand: color-mix(in srgb, var(--gold) 16%, var(--bg-elev));
+        --leaf: color-mix(in srgb, var(--mint) 16%, var(--bg-elev));
+      }
+      body {
+        font-size: 17px;
+        line-break: strict;
+        word-break: normal;
+      }
+      .article {
+        padding-top: 38px;
+        padding-bottom: 60px;
+      }
+      .art {
+        display: block;
+        width: 100%;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        overflow: visible;
+      }
+      .doc-header {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+        gap: 4px;
+        padding: 10px 0 28px;
+      }
+      .eyebrow,
+      .kicker {
+        font-weight: 650;
+        font-size: 14px;
+        color: var(--tint);
+        letter-spacing: 0.04em;
+      }
+      .eyebrow {
+        margin-bottom: 17px;
+      }
+      .doc-header h1 {
+        font-size: clamp(28px, 4.5cqw, 45px);
+        letter-spacing: -0.045em;
+        line-height: 1.34;
+        overflow-wrap: anywhere;
+      }
+      .doc-header {
+        container-type: inline-size;
+      }
+      h1 em {
+        font-style: normal;
+        position: relative;
+        isolation: isolate;
+      }
+      h1 em:before {
+        content: "";
+        position: absolute;
+        bottom: 4%;
+        height: 28%;
+        left: -1%;
+        right: 5%;
+        z-index: -1;
+        transform: rotate(-1.5deg);
+        background: color-mix(in srgb, var(--gold) 60%, transparent);
+        border-radius: 8px 2px 6px 3px;
+      }
+      .doc-header .abstract {
+        line-height: 1.8;
+        color: var(--text-2);
+        font-size: clamp(15px, 1.82cqw, 18px);
+      }
+      .doc-section {
+        padding-top: 37px;
+      }
+      .doc-section + .doc-section {
+        margin-top: 30px;
+      }
+      .doc-section h2 {
+        font-size: clamp(23px, 2.35vw, 30px);
+        margin: 7px 0 10px;
+        letter-spacing: -0.035em;
+        line-height: 1.42;
+      }
+      .doc-section p.lede {
+        font-size: 17px;
+        margin: 0 0 20px;
+      }
+      .schedule,
+      .demo {
+        background: var(--bg-elev);
+        padding: 22px 28px;
+        border: 1px solid var(--separator);
+        border-radius: var(--r-xl);
+        margin: 0;
+      }
+      figcaption {
+        font-size: 16px;
+        font-weight: 600;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      figcaption span,
+      footer {
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--text-2);
+      }
+      details {
+        margin-top: 16px;
+        font-size: 15px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--tint);
+        font-weight: 500;
+        min-height: 26px;
+      }
+      details p {
+        margin: 10px 0;
+      }
+      .demo {
+        background: var(--bg-alt);
+        padding: 22px;
+      }
+      .switch {
+        width: fit-content;
+        display: flex;
+        padding: 4px;
+        border-radius: var(--r-pill);
+        background: var(--separator);
+        margin: 0 auto 18px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .switch button {
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 600;
+        background: none;
+        min-width: 128px;
+        height: 40px;
+        border: 0;
+        border-radius: var(--r-pill);
+      }
+      .switch [aria-pressed="true"] {
+        background: var(--tint-fill);
+        color: var(--on-tint);
+        box-shadow: var(--sh-1);
+      }
+      .switch button:hover {
+        box-shadow: inset 0 0 0 2px var(--tint);
+      }
+      :focus-visible {
+        outline: 3px solid var(--tint);
+        outline-offset: 3px;
+      }
+      /* 図だけでは分かりにくい理由と、読み手に届ける文例を分けて示す。 */
+      .prose h3 {
+        font-size: 20px;
+        margin: 28px 0 10px;
+      }
+      .prose p {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.8;
+        text-wrap: pretty;
+      }
+      .prose p + p {
+        margin-top: 0.85em;
+      }
+      .message {
+        margin: 16px 0;
+        border-inline-start: 4px solid var(--tint);
+        border-radius: 0 var(--r-md) var(--r-md) 0;
+        padding: 18px 22px;
+        background: var(--pale);
+        break-inside: avoid;
+      }
+      .cases {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin: 22px 0 26px;
+      }
+      .case svg {
+        height: 142px;
+        background: var(--pale);
+        border-radius: var(--r-lg);
+        margin-bottom: 16px;
+      }
+      .case:nth-child(2) svg {
+        background: var(--leaf);
+      }
+      .case:nth-child(3) svg {
+        background: var(--sand);
+      }
+      .case span {
+        color: var(--text-2);
+        font-size: 14px;
+      }
+      .case h3 {
+        margin: 5px 0;
+        font-size: 20px;
+      }
+      .case p {
+        font-size: 15px;
+        margin: 0;
+      }
+      footer {
+        padding-top: 30px;
+        text-align: center;
+      }
+      @media (max-width: 760px) {
+        .article {
+          padding: 44px 18px 86px;
+        }
+        .doc-header {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          align-items: stretch;
+          padding-bottom: 12px;
+        }
+        .doc-header h1 {
+          font-size: clamp(24px, 8.5cqw, 39px);
+        }
+        .doc-header .abstract {
+          font-size: 16px;
+        }
+        .hero {
+          height: clamp(165px, 51vw, 237px);
+        }
+        .doc-section {
+          padding-top: 26px;
+        }
+        .doc-section + .doc-section {
+          margin-top: 19px;
+        }
+        .doc-section p.lede {
+          font-size: 16px;
+        }
+        .schedule {
+          padding: 16px 14px;
+        }
+        .demo {
+          padding: 14px 12px;
+        }
+        .switch {
+          margin-bottom: 12px;
+        }
+        .switch button {
+          min-width: 105px;
+        }
+        .cases {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .case {
+          display: grid;
+          grid-template-columns: 31% 1fr;
+          gap: 14px;
+          align-items: center;
+        }
+        .case svg {
+          height: 110px;
+          margin-bottom: 0;
+        }
+        .case h3 {
+          font-size: 18px;
+          margin: 2px 0;
+        }
+        .case p {
+          font-size: 14px;
+        }
+        .case span {
+          font-size: 13px;
+        }
+        footer {
+          font-size: 12px;
+          line-height: 1.8;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        .theme-toggle,
+        .fab,
+        .fab-panel,
+        .otp {
+          display: none;
+        }
+        .article {
+          padding: 0;
+        }
+        .doc-section,
+        .schedule,
+        .demo,
+        .cases {
+          break-inside: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+      .times,
+      .blocks {
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        gap: 6px;
+      }
+      .times {
+        margin: 20px 0 8px;
+        position: relative;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .times span:nth-child(2),
+      .times span:nth-child(3) {
+        text-align: center;
+        width: 44px;
+        transform: translateX(-50%);
+      }
+      .times span:last-child {
+        position: absolute;
+        right: 0;
+      }
+      .blocks div {
+        background: var(--pale);
+        text-align: center;
+        border-radius: var(--r-md);
+        padding: 18px 2px 12px;
+        font-size: 16px;
+      }
+      .blocks div:nth-child(2) {
+        background: var(--leaf);
+      }
+      .blocks div:last-child {
+        background: var(--sand);
+      }
+      .blocks b {
+        display: block;
+        font-size: 14px;
+        margin-top: 5px;
+      }
+      .blocks svg {
+        height: 66px;
+        margin-bottom: 9px;
+      }
+      .comparison {
+        text-align: center;
+        background: var(--bg-elev);
+        border-radius: var(--r-lg);
+        padding: 16px;
+      }
+      .comparison svg {
+        height: 112px;
+      }
+      .comparison p {
+        margin: 12px 0 0;
+      }
+      .labels {
+        display: flex;
+        justify-content: space-around;
+        width: min(324px, 100%);
+        margin: auto;
+        font-size: 16px;
+      }
+      .separate strong {
+        color: var(--orange);
+      }
+      .together strong {
+        color: var(--green);
+      }
+      [data-mode="separate"] .together,
+      [data-mode="together"] .separate {
+        display: none;
+      }
+      @media (max-width: 540px) {
+        .blocks div {
+          font-size: 13px;
+          letter-spacing: -0.03em;
+        }
+        .blocks svg {
+          height: 46px;
+        }
+        .times,
+        .blocks b {
+          font-size: 12px;
+        }
+        .comparison {
+          padding: 10px;
+        }
+        .labels {
+          font-size: 14px;
+        }
+        .comparison svg {
+          height: auto;
+        }
+        .doc-section h2 {
+          font-size: 21px;
+          text-wrap: balance;
+        }
+        .eyebrow {
+          font-size: 13px;
+        }
+      }
+      @media print {
+        .switch {
+          display: none;
+        }
+        .comparison .separate,
+        .comparison .together {
+          display: block;
+        }
+        .comparison .together {
+          margin-top: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
+      <span class="dot"></span><span id="themeLabel">自動</span>
+    </button>
+    <!-- イラストの共通部品。題材に合わせて差し替える。 -->
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      style="position: absolute; overflow: hidden"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <pattern id="dots" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.3" fill="var(--ink)" opacity=".16" />
+        </pattern>
+        <g id="spark" fill="var(--gold)" stroke="var(--ink)" stroke-width="2">
+          <path d="M0-13Q1-1 10 0Q1 2 0 13Q-2 2-10 0Q-1-1 0-13Z" />
+        </g>
+        <g id="letter" stroke="var(--ink)" stroke-width="2.7" stroke-linejoin="round">
+          <rect x="-30" y="-19" width="60" height="38" rx="5" fill="var(--paper)" />
+          <path d="M-28 17-6-2H6L28 17" fill="var(--cream)" />
+          <path d="M-29-16-4 3Q0 7 4 3L29-16" fill="var(--gold)" />
+          <circle r="5" cy="3" fill="var(--peach)" />
+        </g>
+        <g id="cloud" fill="var(--paper)" stroke="var(--ink)" stroke-width="2">
+          <path d="M0 0a13 13 0 0 1 17-15a20 20 0 0 1 39-2A15 15 0 0 1 75 0Z" />
+          <path d="M15 6h22m8 0h9" stroke-linecap="round" />
+        </g>
+        <g id="tick">
+          <circle r="17" fill="var(--mint)" stroke="var(--ink)" stroke-width="2.6" />
+          <path d="m-8 0 6 6L9-6" fill="none" stroke="var(--ink)" stroke-width="3.5" />
+        </g>
+        <g
+          id="bird"
+          stroke="var(--ink)"
+          stroke-width="3.4"
+          fill="var(--paper)"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M58 119Q7 121 2 101q-3-9 10-7l43 3Q5 80 10 69q4-9 15-3l52 24" fill="var(--blue)" />
+          <path d="M94 144Q86 169 78 161L81 141M115 144Q106 174 98 164L100 142" fill="var(--gold)" />
+          <path d="M52 102C82 94 82 55 117 39C154 22 198 50 190 92C186 126 146 155 97 151Q55 149 33 112Z" />
+          <path
+            d="M38 114C54 132 77 146 112 143Q158 137 181 115C153 155 64 170 38 114"
+            fill="var(--sky)"
+            stroke="none"
+          />
+          <path d="M93 71Q120 106 167 106L158 119Q122 119 84 85Z" fill="var(--peach)" />
+          <path
+            d="M108 98Q79 63 29 48Q13 44 25 62L49 83Q15 62 19 78Q22 86 48 98Q24 92 35 104Q70 130 106 112"
+            fill="var(--paper)"
+          />
+          <path d="M102 107Q67 120 42 102M88 94 61 79" stroke="var(--sky)" stroke-width="6" />
+          <path d="m184 67 24 7-21 10q-7-5-3-17" fill="var(--gold)" />
+          <ellipse cx="166" cy="64" rx="4" ry="6" fill="var(--ink)" stroke="none" />
+          <ellipse cx="153" cy="78" rx="11" ry="6" fill="var(--peach)" stroke="none" />
+          <path d="M96 44Q98 7 137 9Q166 9 176 37L105 55Z" fill="var(--blue)" />
+          <path d="M103 41Q142 25 173 28L181 39L107 55Z" fill="var(--gold)" />
+          <path d="M104 55Q143 33 186 36Q203 38 193 43Q149 45 109 60Z" fill="var(--blue)" />
+          <path d="M121 29q0-12 13-16" fill="none" stroke="var(--sky)" stroke-width="3" />
+          <ellipse cx="150" cy="29" rx="10" ry="11" fill="var(--gold)" />
+          <path d="m145 28 4 4 6-7" fill="none" stroke-width="2.7" />
+          <g transform="translate(166 123) rotate(-14)">
+            <rect x="-34" y="-22" width="68" height="49" rx="9" fill="var(--peach)" />
+            <use href="#letter" transform="translate(0 -12) rotate(7) scale(.82)" />
+            <path d="M-34-7H34V6Q0 22-34 6Z" fill="var(--gold)" />
+            <rect x="-5" y="8" width="10" height="11" rx="3" fill="var(--paper)" />
+          </g>
+        </g>
+        <g id="phone" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--paper)">
+          <rect x="-47" y="-88" width="100" height="180" rx="18" fill="var(--ink)" />
+          <rect x="-53" y="-92" width="100" height="180" rx="18" fill="var(--blue)" />
+          <rect x="-46" y="-85" width="86" height="166" rx="13" fill="var(--paper)" stroke-width="2" />
+          <rect x="-16" y="-79" width="27" height="5" rx="3" fill="var(--ink)" stroke="none" />
+          <path d="M-31 55H26m-57-11h38M-31 32H21" stroke="var(--sky)" stroke-width="7" />
+          <path d="M-17 73H11" />
+          <g transform="translate(-3 0)">
+            <rect x="-59" y="-42" width="118" height="53" rx="11" fill="var(--mint)" />
+            <use href="#letter" transform="translate(-30 -16) scale(.61)" />
+            <path d="M-2-22H43M-2-11H28" stroke-width="4" />
+          </g>
+        </g>
+        <g id="list" stroke="var(--ink)" stroke-width="3" fill="var(--paper)">
+          <rect x="-42" y="-49" width="84" height="106" rx="9" fill="var(--gold)" />
+          <rect x="-34" y="-40" width="68" height="88" rx="5" />
+          <path d="M-18-35V-52H-8a8 8 0 1 1 16 0h10v17Z" fill="var(--blue)" />
+          <path d="M-3-17H22M-3 6H22M-3 29H22" fill="none" />
+          <path d="m-25-18 5 5 8-9M-25 5l5 5 8-9m-13 27 5 5 8-9" fill="none" stroke-width="4" stroke="var(--ok)" />
+        </g>
+        <g id="clock" stroke="var(--ink)" stroke-width="3.4" fill="var(--paper)">
+          <circle r="41" fill="var(--gold)" />
+          <circle r="33" />
+          <path d="M0-26v2M-26 0h2M26 0h-2M0 26v-2M0-16V0L15 9" fill="none" />
+          <circle r="4" fill="var(--peach)" />
+        </g>
+        <g id="reader" stroke="var(--ink)" stroke-width="2.8" fill="var(--paper)">
+          <circle r="32" fill="var(--sky)" stroke="none" />
+          <path d="M-25 28Q-23 9 0 9T25 28Q0 43-25 28" fill="currentColor" />
+          <path d="M-15-6Q-23-7-20 0L-16 4Q-12 16 0 15Q13 15 16 4Q24 0 20-6L16-6V-17L-7-21Z" fill="var(--cream)" />
+          <path d="M-17-3Q-25-28 0-26Q23-26 17-3L11-13Q5-8-3-10L-1-16Q-7-10-14-10Z" fill="var(--ink)" />
+          <path d="M-6-3v2M6-3v2M-3 6q3 3 6 0" fill="none" />
+        </g>
+        <g id="book" stroke="var(--ink)" stroke-width="3">
+          <path d="M-28-32 22-39 30-32V33L-19 41-28 34Z" fill="var(--paper)" />
+          <path d="M-28-32 21-39V26L-28 34Z" fill="currentColor" />
+          <path d="M-20-32V30M21 26 29 32" fill="none" />
+          <use href="#spark" transform="translate(0 -6)" />
+        </g>
+      </defs>
+    </svg>
+    <main class="article">
+      <header class="doc-header">
+        <div class="headline">
+          <div class="eyebrow">図解テンプレート　／　読書会の例</div>
+          <h1>読書会の案内は、<br /><em>1通にまとめる。</em></h1>
+          <p class="abstract">いつ、どこで、何を持っていく？<br />読み返すとき、1通で分かると安心です。</p>
+        </div>
+        <svg class="art hero" aria-hidden="true" viewBox="0 0 480 300">
+          <path
+            d="M45 185C19 106 91 45 171 63S309 9 383 49Q468 97 431 197Q410 285 269 256C167 232 79 304 45 185"
+            fill="var(--wash)"
+          />
+          <path d="M67 107Q152 34 198 86T98 190Z" fill="url(#dots)" opacity=".48" />
+          <use href="#cloud" transform="translate(44 73) scale(.72)" />
+          <use href="#cloud" transform="translate(247 249) scale(.84)" />
+          <path
+            d="M21 190Q63 214 96 209C178 201 136 167 116 198C90 255 253 240 294 156Q310 123 351 139"
+            fill="none"
+            stroke="var(--ink)"
+            stroke-dasharray="5 8"
+            stroke-width="2.5"
+          />
+          <use href="#bird" transform="translate(41 57) rotate(-11 110 90) scale(1.09)" />
+          <path d="M59 145H13M46 157H24m49 40H54" stroke="var(--ink)" stroke-width="3" />
+          <use href="#letter" transform="translate(288 98) rotate(18) scale(.72)" />
+          <use href="#phone" transform="translate(376 156) rotate(10) scale(1.08)" />
+          <use href="#tick" transform="translate(421 170) scale(1.3)" />
+          <path d="M436 73l13-12m-1 27 16-3m-37-27 4-13" stroke="var(--ink)" stroke-width="3" />
+          <use href="#spark" transform="translate(241 37)" />
+          <use href="#spark" transform="translate(316 207) scale(.68)" />
+          <use href="#spark" transform="translate(55 233) scale(.8)" />
+        </svg>
+      </header>
+
+      <!-- 最初に全体像を示す。ここでは時間に比例した3区間を使う。 -->
+      <section class="doc-section" id="plan" data-title="当日の流れ">
+        <div class="kicker">01　当日の流れ</div>
+        <h2>最初に、何をする会か伝える。</h2>
+        <p class="lede">好きな本を持ち寄って、1時間。自己紹介のあとは、ゆっくり本の話をします。</p>
+        <figure class="schedule">
+          <figcaption>土曜日の読書会 <span>時間配分の例</span></figcaption>
+          <div class="times"><span>14:00</span><span>14:15</span><span>14:45</span><span>15:00</span></div>
+          <div class="blocks">
+            <div>
+              <svg class="art" aria-hidden="true" viewBox="-43 -45 86 90">
+                <use href="#reader" color="var(--gold)" /></svg
+              >自己紹介<b>15分</b>
+            </div>
+            <div>
+              <svg class="art" aria-hidden="true" viewBox="-48 -48 96 96">
+                <use href="#book" transform="rotate(-9)" color="var(--mint)" /></svg
+              >好きな本の紹介<b>30分</b>
+            </div>
+            <div>
+              <svg class="art" aria-hidden="true" viewBox="-50 -50 100 100"><use href="#clock" /></svg>感想交換<b
+                >15分</b
+              >
+            </div>
+          </div>
+        </figure>
+      </section>
+      <!-- 比較は同じ題材で。切り替えが不要ならこのセクションごと省ける。 -->
+      <section class="doc-section" id="compare" data-title="案内を見比べる">
+        <div class="kicker">02　案内のまとめ方</div>
+        <h2>集合場所は、どのメールに書いてあった？</h2>
+        <p class="lede">参加する人の立場で、案内の送り方を切り替えてみましょう。</p>
+        <div class="demo" data-mode="separate">
+          <div class="switch" role="group" aria-label="案内の送り方">
+            <button type="button" aria-pressed="true" data-view="separate">3通に分ける</button>
+            <button type="button" aria-pressed="false" data-view="together">1通にまとめる</button>
+          </div>
+          <div class="comparison" aria-live="polite">
+            <div class="separate">
+              <svg class="art" aria-hidden="true" viewBox="0 0 324 112">
+                <use href="#letter" transform="translate(55 48) rotate(-10) scale(1.33)" />
+                <use href="#letter" transform="translate(162 48) scale(1.33)" />
+                <use href="#letter" transform="translate(269 48) rotate(10) scale(1.33)" />
+                <path d="M130 90h64" stroke="var(--peach)" stroke-width="6" />
+              </svg>
+              <div class="labels"><span>日時</span><strong>場所</strong><span>持ち物</span></div>
+              <p>3通の中から、場所を知らせたメールを探します。</p>
+            </div>
+            <div class="together">
+              <svg class="art" aria-hidden="true" viewBox="0 0 324 112">
+                <use href="#letter" transform="translate(144 55) rotate(-6) scale(1.7)" />
+                <use href="#list" transform="translate(195 54) rotate(9) scale(.8)" />
+                <use href="#tick" transform="translate(219 82)" />
+                <use href="#spark" transform="translate(78 23)" />
+              </svg>
+              <div class="labels"><strong>日時・場所・持ち物</strong></div>
+              <p>案内を開くだけで、集合場所も持ち物も分かります。</p>
+            </div>
+          </div>
+        </div>
+        <!-- 説明文の例。図で見せた違いから一歩進めて、場面と理由を段落で説明する。 -->
+        <div class="prose">
+          <h3>予定が変わったときも、迷わずに済む理由</h3>
+          <p>当日の朝、雨で集合場所が変わったとします。「入口からロビーに変更します」とだけ届いたら、何時に集まるのか、前のメールを探すことになります。</p>
+          <p>そこで、変更した場所を先頭に書き、日時と持ち物も同じメールに添えます。出かける直前の人は、<strong>最後の1通を読めば、何を持ってどこへ行くか</strong>が分かります。</p>
+        </div>
+      </section>
+      <!-- 見出しだけでも要点が伝わるよう、絵と短い文を組み合わせる。 -->
+      <section class="doc-section" id="invite" data-title="案内の見本">
+        <div class="kicker">03　案内の見本</div>
+        <h2>最初の案内で伝える3つのこと。</h2>
+        <div class="cases">
+          <div class="case">
+            <svg class="art" aria-hidden="true" viewBox="0 0 220 138">
+              <use href="#bird" transform="translate(26 16) scale(.64)" />
+              <use href="#clock" transform="translate(159 87) scale(.86)" />
+              <use href="#spark" transform="translate(175 34) scale(.7)" />
+            </svg>
+            <div>
+              <span>いつ？</span>
+              <h3>土曜の14時から</h3>
+              <p>15時に終わります。</p>
+            </div>
+          </div>
+          <div class="case">
+            <svg class="art" aria-hidden="true" viewBox="0 0 220 138">
+              <g stroke="var(--ink)" stroke-width="3.2" fill="var(--paper)">
+                <path d="M52 59H168V116H52Z" />
+                <path d="M39 60 110 19 181 60Z" fill="var(--peach)" />
+                <path d="M94 116V81H126V116" fill="var(--gold)" />
+                <path d="M64 75h18v23H64ZM138 75h18v23h-18Z" fill="var(--sky)" />
+                <path d="M40 117H182" />
+                <circle cx="110" cy="43" r="8" fill="var(--paper)" />
+              </g>
+              <use href="#cloud" transform="translate(146 32) scale(.55)" />
+            </svg>
+            <div>
+              <span>どこで？</span>
+              <h3>森の図書館</h3>
+              <p>正面入口に集合です。</p>
+            </div>
+          </div>
+          <div class="case">
+            <svg class="art" aria-hidden="true" viewBox="0 0 220 138">
+              <use href="#book" transform="translate(123 66) rotate(20) scale(1.28)" color="var(--blue)" />
+              <use href="#book" transform="translate(87 72) rotate(-12) scale(1.28)" color="var(--mint)" />
+              <use href="#spark" transform="translate(50 33)" />
+              <use href="#spark" transform="translate(172 88) scale(.72)" />
+            </svg>
+            <div>
+              <span>何を持っていく？</span>
+              <h3>好きな本を1冊</h3>
+              <p>読みかけの本も歓迎です。</p>
+            </div>
+          </div>
+        </div>
+        <!-- 説明と区別して、実際に読み手が受け取る文章を見せる。 -->
+        <div class="prose">
+          <h3>雨で集合場所が変わったら、こう書きます</h3>
+          <blockquote class="message">
+            <p><strong>今日の読書会は、森の図書館のロビーに集合です。</strong><br />雨のため、正面入口から建物の中に変更しました。時間は予定どおり14時から15時までです。</p>
+            <p>好きな本を1冊お持ちください。読みかけでも大丈夫です。気に入った一節があれば、ぜひ聞かせてください。</p>
+          </blockquote>
+        </div>
+        <details>
+          <summary>本を選べないときは？</summary>
+          <p>手ぶらで来て、みんなのおすすめを聞くだけでも楽しめます。</p>
+        </details>
+      </section>
+      <footer>架空の読書会を使った作例　·　Toshi Design System</footer>
+    </main>
+    <script>
+      document.querySelectorAll(".demo").forEach((demo) => {
+        const choices = demo.querySelectorAll("[data-view]");
+        choices.forEach((button) =>
+          button.addEventListener("click", () => {
+            demo.dataset.mode = button.dataset.view;
+            choices.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+          }),
+        );
+      });
+    </script>
+    <!-- ============================ Floating in-page menu ============================ -->
+    <aside class="otp" aria-label="このページ内">
+      <p class="otp-title">このページ内</p>
+      <nav data-rail="otp"></nav>
+    </aside>
+    <button
+      class="fab"
+      id="fab"
+      aria-controls="fabPanel"
+      aria-expanded="false"
+      aria-label="ページ内メニューを開く"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="13" y2="17" />
+      </svg>
+    </button>
+    <div class="fab-panel" id="fabPanel">
+      <p class="otp-title">このページ内</p>
+      <nav data-rail="fab"></nav>
+    </div>
+
+    <script>
+      /* ============================================================
+   Theme — auto → light → dark の 3 状態トグル
+   localStorage キーは本体と共通（同一オリジンなら設定を共有）
+   ============================================================ */
+      (function () {
+        const root = document.documentElement;
+        const btn = document.getElementById("themeToggle");
+        const label = document.getElementById("themeLabel");
+        const SEQ = ["auto", "light", "dark"];
+        const NAMES = { auto: "自動", light: "ライト", dark: "ダーク" };
+        let mode = "auto";
+        try {
+          mode = localStorage.getItem("tds-theme") || "auto";
+        } catch {}
+        const browserTheme = () =>
+          window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        const applyResolved = (theme) => {
+          root.dataset.theme = theme === "dark" ? "dark" : "light";
+          root.dataset.themeMode = "auto";
+        };
+
+        function resolveSystemTheme() {
+          applyResolved(browserTheme());
+        }
+
+        function apply() {
+          if (mode === "auto") resolveSystemTheme();
+          else {
+            root.dataset.theme = mode;
+            root.dataset.themeMode = mode;
+          }
+          label.textContent = NAMES[mode];
+        }
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+          if (mode === "auto") apply();
+        });
+        btn.addEventListener("click", () => {
+          mode = SEQ[(SEQ.indexOf(mode) + 1) % SEQ.length];
+          try {
+            localStorage.setItem("tds-theme", mode);
+          } catch {}
+          apply();
+        });
+        apply();
+      })();
+
+      /* ============================================================
+   Floating menu — .doc-section[id][data-title] から自動生成
+   ============================================================ */
+      const sections = document.querySelectorAll(".doc-section[id][data-title]");
+      document.querySelectorAll("[data-rail]").forEach((nav) => {
+        sections.forEach((section) => {
+          const link = document.createElement("a");
+          link.href = "#" + section.id;
+          link.dataset.spy = section.id;
+          link.textContent = section.dataset.title;
+          nav.append(link);
+        });
+      });
+
+      /* Scrollspy — 現在のセクションをハイライト */
+      const visible = new Set();
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) visible.add(e.target.id);
+            else visible.delete(e.target.id);
+          });
+          let current = null;
+          for (const s of sections) {
+            // DOM 順で最初に見えているもの
+            if (visible.has(s.id)) {
+              current = s.id;
+              break;
+            }
+          }
+          if (current) {
+            document.querySelectorAll("[data-spy]").forEach((a) => {
+              a.classList.toggle("is-current", a.dataset.spy === current);
+            });
+          }
+        },
+        { rootMargin: "-20px 0px -55% 0px" },
+      );
+      sections.forEach((s) => spy.observe(s));
+
+      /* ============================================================
+   Floating button（狭い画面のポップオーバー）
+   ============================================================ */
+      (function () {
+        const fab = document.getElementById("fab");
+        const panel = document.getElementById("fabPanel");
+        function togglePanel(open) {
+          panel.classList.toggle("is-open", open);
+          fab.setAttribute("aria-expanded", String(open));
+          fab.setAttribute("aria-label", open ? "ページ内メニューを閉じる" : "ページ内メニューを開く");
+        }
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && panel.classList.contains("is-open")) {
+            togglePanel(false);
+            fab.focus();
+          }
+        });
+        fab.addEventListener("click", (e) => {
+          e.stopPropagation();
+          togglePanel(!panel.classList.contains("is-open"));
+        });
+        document.addEventListener("click", (e) => {
+          if (!panel.contains(e.target)) togglePanel(false);
+        });
+        panel.addEventListener("click", (e) => {
+          if (e.target.closest("a")) togglePanel(false);
+        });
+      })();
+    </script>
+  </body>
+</html>
