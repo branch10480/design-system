@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>イラスト版テンプレート｜読書会の案内</title>
+    <title>読書会の案内は何通？｜イラスト版テンプレート</title>
     <script>
       (() => {
         const root = document.documentElement;
@@ -69,7 +69,8 @@
         --font-display:
           -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Hiragino Sans",
           "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
-        --font-mono: "PlemolJP Console NF", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+        --font-mono:
+          "PlemolJP Console NF", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
         --code-weight: 400;
 
         /* radius */
@@ -536,7 +537,7 @@
         line-height: 1.42;
       }
       .doc-section p.lede {
-        font-size: 17px;
+        font-size: 15px;
         margin: 0 0 20px;
       }
       .schedule,
@@ -692,7 +693,7 @@
           margin-top: 19px;
         }
         .doc-section p.lede {
-          font-size: 16px;
+          font-size: 15px;
         }
         .schedule {
           padding: 16px 14px;
@@ -725,7 +726,7 @@
           margin: 2px 0;
         }
         .case p {
-          font-size: 14px;
+          font-size: 15px;
         }
         .case span {
           font-size: 13px;
@@ -874,11 +875,292 @@
           margin-top: 18px;
         }
       }
+      /* 全体の流れ。狭い画面では、矢印も読み順に合わせて下向きにする。 */
+      .article {
+        overflow-wrap: anywhere;
+      }
+      .roles {
+        gap: 28px;
+      }
+      .roles .case {
+        position: relative;
+        min-width: 0;
+      }
+      .roles .case:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 66px;
+        left: calc(100% + 7px);
+        width: 10px;
+        height: 10px;
+        border: solid var(--text-2);
+        border-width: 2px 2px 0 0;
+        transform: rotate(45deg);
+      }
+      /* 選択した条件から、人数・組数・通数を計算する。 */
+      .picker,
+      .walk {
+        margin: 18px 0;
+        scroll-margin-top: 62px;
+      }
+      .picker figcaption {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 16px 0;
+      }
+      .options button {
+        display: grid;
+        gap: 6px;
+        justify-items: center;
+        color: var(--text);
+        background: var(--bg-elev);
+        border: 1px solid var(--separator);
+        border-radius: var(--r-lg);
+        padding: 14px 4px;
+        font-size: 15px;
+        scroll-margin-top: 62px;
+      }
+      .options button[aria-pressed="true"] {
+        background: var(--leaf);
+        border-color: var(--green);
+      }
+      .options button:hover,
+      .phases button:hover {
+        border-color: var(--tint);
+      }
+      .options svg {
+        height: 76px;
+      }
+      .options span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .options span svg {
+        height: 24px;
+        width: 28px;
+      }
+      .options button[aria-pressed="true"] span {
+        color: var(--green);
+      }
+      .totals {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr auto 1fr;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .totals div {
+        padding: 12px 3px;
+        border-radius: var(--r-md);
+        background: var(--pale);
+      }
+      .totals div:nth-child(3) {
+        background: var(--sand);
+      }
+      .totals div:last-child {
+        background: var(--leaf);
+      }
+      .totals b {
+        display: block;
+        font-size: 22px;
+      }
+      .totals span {
+        font-size: 19px;
+      }
+      .picker p {
+        margin: 14px 0 0;
+      }
+      .picker .default {
+        display: block;
+        margin: 12px auto 0;
+        border: 0;
+        color: var(--tint);
+        background: none;
+        font-size: 14px;
+        padding: 6px 12px;
+      }
+      /* 段階ごとに、左右の記録と判断をまとめて切り替える。 */
+      .phases {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .phases button {
+        flex: auto;
+        padding: 10px 6px;
+        color: var(--text);
+        border-radius: var(--r-md);
+        border: 1px solid var(--separator);
+        background: var(--bg-elev);
+        font-size: 14px;
+        font-weight: 550;
+        scroll-margin-top: 62px;
+      }
+      .phases [aria-pressed="true"] {
+        background: var(--tint-fill);
+        border-color: var(--tint-fill);
+        color: var(--on-tint);
+      }
+      .ledgers {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 18px 0;
+      }
+      .ledgers figure {
+        margin: 0;
+        padding: 16px;
+        background: var(--pale);
+        border-radius: var(--r-lg);
+      }
+      .ledgers figure + figure {
+        background: var(--sand);
+      }
+      .ledgers figcaption {
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .ledgers figcaption span {
+        font-size: 14px;
+        color: var(--text);
+      }
+      .ledgers ul {
+        margin: 10px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 6px;
+      }
+      .ledgers li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--bg-elev);
+        border-radius: var(--r-md);
+        padding: 8px;
+        font-size: 15px;
+      }
+      .ledgers svg {
+        width: 40px;
+        height: 36px;
+        flex: none;
+      }
+      .verdict {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .verdict svg {
+        width: 39px;
+        flex: none;
+      }
+      .verdict p {
+        margin: 5px 0 0;
+      }
+      @media (max-width: 760px) {
+        .roles .case:not(:last-child)::after {
+          left: calc(15.5% - 6px);
+          top: calc(100% + 5px);
+          transform: rotate(135deg);
+        }
+        .article {
+          padding-top: 54px;
+        }
+        .doc-header .abstract br {
+          display: none;
+        }
+      }
+      @media (max-width: 580px) {
+        .options {
+          gap: 5px;
+        }
+        .options button {
+          font-size: 13px;
+          padding: 10px 2px;
+        }
+        .options svg {
+          height: 55px;
+        }
+        .options span {
+          font-size: 12px;
+          gap: 2px;
+        }
+        .options span svg {
+          width: 22px;
+        }
+        .totals {
+          gap: 4px;
+          font-size: 13px;
+        }
+        .totals b {
+          font-size: 18px;
+        }
+        .ledgers {
+          gap: 6px;
+        }
+        .ledgers figure {
+          padding: 8px;
+        }
+        .ledgers li {
+          gap: 4px;
+          padding: 5px 3px;
+          font-size: 13px;
+        }
+        .ledgers svg {
+          width: 28px;
+        }
+        .ledgers figcaption {
+          display: grid;
+          gap: 2px;
+          font-size: 14px;
+        }
+        .phases button {
+          flex: 1 0 40%;
+        }
+        .switch {
+          max-width: 100%;
+        }
+        .switch button {
+          min-width: 0;
+          padding: 0 10px;
+          font-size: 14px;
+        }
+      }
+      @media print {
+        .picker .default {
+          display: none;
+        }
+        .doc-section {
+          break-inside: auto;
+        }
+        .roles,
+        .picker,
+        .walk {
+          break-inside: avoid;
+        }
+      }
+      .intro {
+        margin: 0 0 18px;
+      }
+      .prose + .schedule {
+        margin-top: 18px;
+      }
     </style>
   </head>
   <body>
     <button class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
-      <span class="dot"></span><span id="themeLabel">自動</span>
+      <span class="dot"></span>
+      <span id="themeLabel">自動</span>
     </button>
     <!-- イラストの共通部品。題材に合わせて差し替える。 -->
     <svg
@@ -889,9 +1171,96 @@
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        <pattern id="dots" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.3" fill="var(--ink)" opacity=".16" />
-        </pattern>
+        <g id="shine" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.4">
+          <path d="M0-17Q2-2 15 0Q2 2 0 17Q-2 2-15 0Q-2-2 0-17Z" />
+        </g>
+        <g id="checked" stroke="var(--ink)" stroke-width="3.6" fill="var(--mint)">
+          <circle r="28" />
+          <path d="M-13 0l9 10L14-10" fill="none" stroke-width="6" />
+        </g>
+        <g id="post" stroke="var(--ink)" stroke-width="3.4">
+          <rect width="90" height="60" rx="8" fill="var(--cream)" />
+          <path d="M3 56l35-28q7-6 14 0l35 28" fill="var(--peach)" />
+          <path d="M3 5l36 29q6 4 12 0L87 5" fill="var(--paper)" />
+          <circle cx="45" cy="33" r="8" fill="var(--gold)" />
+        </g>
+        <g id="user" fill="var(--ink)" stroke="none">
+          <circle cy="-4" r="4.8" />
+          <path d="M-9 8Q-8-1 0 0T9 8Z" />
+        </g>
+        <g id="page" stroke="var(--ink)" stroke-width="3.2">
+          <rect x="-62" y="-79" width="124" height="158" rx="13" fill="var(--blue)" />
+          <rect x="-54" y="-70" width="108" height="140" rx="6" fill="var(--paper)" />
+          <path d="M-23-63v-17h12a11 11 0 0 1 22 0h12v17Z" fill="var(--gold)" />
+          <circle cy="-80" r="3" fill="var(--ink)" stroke="none" />
+          <circle cx="-33" cy="-39" r="12" fill="var(--sky)" stroke="none" />
+          <use href="#user" transform="translate(-33 -39) scale(.88)" />
+          <path d="M-13 -42h42m-42 7h27" />
+          <circle cx="-33" cy="-9" r="12" fill="var(--cream)" stroke="none" />
+          <use href="#user" transform="translate(-33 -9) scale(.88)" />
+          <path d="M-13 -12h42m-42 7h27" />
+          <circle cx="-33" cy="21" r="12" fill="var(--mint)" stroke="none" />
+          <use href="#user" transform="translate(-33 21) scale(.88)" />
+          <path d="M-13 18h42m-42 7h27" />
+          <path d="M-41 49h79" stroke-dasharray="3 6" />
+        </g>
+        <g id="pencil" stroke="var(--ink)" stroke-width="3.6">
+          <path d="M-10 22v-78q0-9 10-9t10 9v78L0 45Z" fill="var(--gold)" />
+          <path d="M-10 22h20L0 45Z" fill="var(--cream)" />
+          <path d="M-10-46v-10q0-9 10-9t10 9v10Z" fill="var(--peach)" />
+          <path d="M-10-40h20M0 36v6M1-31V14" fill="none" />
+        </g>
+        <g id="lens" stroke="var(--ink)" stroke-width="4">
+          <path d="M22 28L59 67" stroke-width="21" />
+          <path d="M22 28L59 67" stroke-width="13" stroke="var(--blue)" />
+          <circle r="45" fill="var(--gold)" />
+          <circle r="36" fill="var(--sky)" />
+          <path d="M-27-9q4-14 18-17" stroke="var(--paper)" fill="none" stroke-width="5" />
+          <path d="M-14 0l10 11L17-10" fill="none" stroke-width="6" />
+        </g>
+        <g id="screen"><use href="#phone" transform="scale(.34)" /></g>
+        <g id="phone" stroke="var(--ink)" stroke-width="4">
+          <rect x="-44" y="-78" width="88" height="156" rx="15" fill="var(--blue)" />
+          <rect x="-37" y="-71" width="74" height="141" rx="10" fill="var(--paper)" stroke-width="2.7" />
+          <path d="M-11-62h22M-12 60h24" />
+          <path d="M-17-9a17 17 0 0 1 34 0q0 11 7 18v5h-48V9q7-7 7-18Z" fill="var(--gold)" />
+          <path d="M-7 15a7 7 0 0 0 14 0M0-26v-5" fill="var(--peach)" />
+        </g>
+        <g id="cat" stroke="var(--ink)" stroke-width="4">
+          <path d="M59 153C-10 177-6 97 11 106c17 8-4 41 42 23" fill="var(--gold)" />
+          <path d="M33 165q-5-62 45-62t48 62Z" fill="var(--blue)" />
+          <path d="M49 113l27 32 25-33" fill="var(--paper)" />
+          <path
+            d="M26 66L25 18Q27 8 37 16l27 19q20-5 37 0l27-20q9-6 10 5l-2 47C166 146-6 142 26 66Z"
+            fill="var(--cream)"
+          />
+          <path d="M36 50l-1-22 17 13m59 0 17-14-1 23" fill="var(--peach)" stroke="none" />
+          <ellipse cx="81" cy="100" rx="34" ry="21" stroke="none" fill="var(--paper)" />
+          <path d="M56 76v5m50-5v5" stroke-width="7" />
+          <path d="M76 87h10l-5 5Z" fill="var(--ink)" stroke-width="2" />
+          <path d="M81 92q-6 14-14 5m14-5q6 14 14 5" fill="none" stroke-width="3" />
+          <path d="M37 91h10m67 0h10" stroke="var(--peach)" stroke-width="7" />
+          <path d="M27 85 9 79m19 17-19 2m126-13 17-6m-17 17 17 2" stroke-width="3" />
+          <g transform="rotate(6 80 35)">
+            <path d="M39 37Q11 1 80 1q69 0 43 36Z" fill="var(--blue)" />
+            <path d="M39 32h85q-8 20-43 20T39 32Z" fill="var(--ink)" />
+            <path d="M39 30h84v8H39Z" fill="var(--sky)" />
+            <use href="#post" transform="translate(66 8) scale(.32)" />
+          </g>
+          <use href="#post" transform="translate(37 124) rotate(-4 45 30) scale(.96)" />
+          <path
+            d="M31 136q12-7 19 7c10 23-21 25-25 9q-2-11 6-16Zm96-4q-13-6-17 9c-6 21 24 20 25 6q2-10-8-15Z"
+            fill="var(--cream)"
+          />
+        </g>
+        <g id="wait" stroke="var(--ink)" stroke-width="3.5">
+          <circle r="28" fill="var(--gold)" />
+          <path d="M0-15V1l11 7" stroke-width="5" fill="none" />
+        </g>
+        <g id="fail" stroke="var(--ink)" stroke-width="3.5">
+          <circle r="27" fill="var(--peach)" />
+          <path d="M-9-9 9 9M9-9-9 9" stroke-width="5" />
+        </g>
         <g id="spark" fill="var(--gold)" stroke="var(--ink)" stroke-width="2">
           <path d="M0-13Q1-1 10 0Q1 2 0 13Q-2 2-10 0Q-1-1 0-13Z" />
         </g>
@@ -901,71 +1270,21 @@
           <path d="M-29-16-4 3Q0 7 4 3L29-16" fill="var(--gold)" />
           <circle r="5" cy="3" fill="var(--peach)" />
         </g>
-        <g id="cloud" fill="var(--paper)" stroke="var(--ink)" stroke-width="2">
-          <path d="M0 0a13 13 0 0 1 17-15a20 20 0 0 1 39-2A15 15 0 0 1 75 0Z" />
-          <path d="M15 6h22m8 0h9" stroke-linecap="round" />
-        </g>
         <g id="tick">
           <circle r="17" fill="var(--mint)" stroke="var(--ink)" stroke-width="2.6" />
           <path d="m-8 0 6 6L9-6" fill="none" stroke="var(--ink)" stroke-width="3.5" />
-        </g>
-        <g
-          id="bird"
-          stroke="var(--ink)"
-          stroke-width="3.4"
-          fill="var(--paper)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M58 119Q7 121 2 101q-3-9 10-7l43 3Q5 80 10 69q4-9 15-3l52 24" fill="var(--blue)" />
-          <path d="M94 144Q86 169 78 161L81 141M115 144Q106 174 98 164L100 142" fill="var(--gold)" />
-          <path d="M52 102C82 94 82 55 117 39C154 22 198 50 190 92C186 126 146 155 97 151Q55 149 33 112Z" />
-          <path
-            d="M38 114C54 132 77 146 112 143Q158 137 181 115C153 155 64 170 38 114"
-            fill="var(--sky)"
-            stroke="none"
-          />
-          <path d="M93 71Q120 106 167 106L158 119Q122 119 84 85Z" fill="var(--peach)" />
-          <path
-            d="M108 98Q79 63 29 48Q13 44 25 62L49 83Q15 62 19 78Q22 86 48 98Q24 92 35 104Q70 130 106 112"
-            fill="var(--paper)"
-          />
-          <path d="M102 107Q67 120 42 102M88 94 61 79" stroke="var(--sky)" stroke-width="6" />
-          <path d="m184 67 24 7-21 10q-7-5-3-17" fill="var(--gold)" />
-          <ellipse cx="166" cy="64" rx="4" ry="6" fill="var(--ink)" stroke="none" />
-          <ellipse cx="153" cy="78" rx="11" ry="6" fill="var(--peach)" stroke="none" />
-          <path d="M96 44Q98 7 137 9Q166 9 176 37L105 55Z" fill="var(--blue)" />
-          <path d="M103 41Q142 25 173 28L181 39L107 55Z" fill="var(--gold)" />
-          <path d="M104 55Q143 33 186 36Q203 38 193 43Q149 45 109 60Z" fill="var(--blue)" />
-          <path d="M121 29q0-12 13-16" fill="none" stroke="var(--sky)" stroke-width="3" />
-          <ellipse cx="150" cy="29" rx="10" ry="11" fill="var(--gold)" />
-          <path d="m145 28 4 4 6-7" fill="none" stroke-width="2.7" />
-          <g transform="translate(166 123) rotate(-14)">
-            <rect x="-34" y="-22" width="68" height="49" rx="9" fill="var(--peach)" />
-            <use href="#letter" transform="translate(0 -12) rotate(7) scale(.82)" />
-            <path d="M-34-7H34V6Q0 22-34 6Z" fill="var(--gold)" />
-            <rect x="-5" y="8" width="10" height="11" rx="3" fill="var(--paper)" />
-          </g>
-        </g>
-        <g id="phone" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--paper)">
-          <rect x="-47" y="-88" width="100" height="180" rx="18" fill="var(--ink)" />
-          <rect x="-53" y="-92" width="100" height="180" rx="18" fill="var(--blue)" />
-          <rect x="-46" y="-85" width="86" height="166" rx="13" fill="var(--paper)" stroke-width="2" />
-          <rect x="-16" y="-79" width="27" height="5" rx="3" fill="var(--ink)" stroke="none" />
-          <path d="M-31 55H26m-57-11h38M-31 32H21" stroke="var(--sky)" stroke-width="7" />
-          <path d="M-17 73H11" />
-          <g transform="translate(-3 0)">
-            <rect x="-59" y="-42" width="118" height="53" rx="11" fill="var(--mint)" />
-            <use href="#letter" transform="translate(-30 -16) scale(.61)" />
-            <path d="M-2-22H43M-2-11H28" stroke-width="4" />
-          </g>
         </g>
         <g id="list" stroke="var(--ink)" stroke-width="3" fill="var(--paper)">
           <rect x="-42" y="-49" width="84" height="106" rx="9" fill="var(--gold)" />
           <rect x="-34" y="-40" width="68" height="88" rx="5" />
           <path d="M-18-35V-52H-8a8 8 0 1 1 16 0h10v17Z" fill="var(--blue)" />
           <path d="M-3-17H22M-3 6H22M-3 29H22" fill="none" />
-          <path d="m-25-18 5 5 8-9M-25 5l5 5 8-9m-13 27 5 5 8-9" fill="none" stroke-width="4" stroke="var(--ok)" />
+          <path
+            d="m-25-18 5 5 8-9M-25 5l5 5 8-9m-13 27 5 5 8-9"
+            fill="none"
+            stroke-width="4"
+            stroke="var(--ok)"
+          />
         </g>
         <g id="clock" stroke="var(--ink)" stroke-width="3.4" fill="var(--paper)">
           <circle r="41" fill="var(--gold)" />
@@ -976,7 +1295,10 @@
         <g id="reader" stroke="var(--ink)" stroke-width="2.8" fill="var(--paper)">
           <circle r="32" fill="var(--sky)" stroke="none" />
           <path d="M-25 28Q-23 9 0 9T25 28Q0 43-25 28" fill="currentColor" />
-          <path d="M-15-6Q-23-7-20 0L-16 4Q-12 16 0 15Q13 15 16 4Q24 0 20-6L16-6V-17L-7-21Z" fill="var(--cream)" />
+          <path
+            d="M-15-6Q-23-7-20 0L-16 4Q-12 16 0 15Q13 15 16 4Q24 0 20-6L16-6V-17L-7-21Z"
+            fill="var(--cream)"
+          />
           <path d="M-17-3Q-25-28 0-26Q23-26 17-3L11-13Q5-8-3-10L-1-16Q-7-10-14-10Z" fill="var(--ink)" />
           <path d="M-6-3v2M6-3v2M-3 6q3 3 6 0" fill="none" />
         </g>
@@ -990,70 +1312,293 @@
     </svg>
     <main class="article">
       <header class="doc-header">
-        <div class="headline">
-          <div class="eyebrow">図解テンプレート　／　読書会の例</div>
-          <h1>読書会の案内は、<br /><em>1通にまとめる。</em></h1>
-          <p class="abstract">いつ、どこで、何を持っていく？<br />読み返すとき、1通で分かると安心です。</p>
+        <div>
+          <div class="eyebrow">森の図書館　／　読書会の準備</div>
+          <h1>席は人数分。<br /><em>案内は1組に1通。</em></h1>
+          <p class="abstract">
+            親子で来る人も、ひとりで来る人も。
+            <br />
+            申込名簿を見ながら、手紙とメールを用意します。
+          </p>
+          <div class="meta">
+            <strong>イラスト版の作例</strong>
+            <span>架空の読書会</span>
+          </div>
         </div>
-        <svg class="art hero" aria-hidden="true" viewBox="0 0 480 300">
+        <svg class="art hero" aria-hidden="true" viewBox="0 0 480 304">
           <path
-            d="M45 185C19 106 91 45 171 63S309 9 383 49Q468 97 431 197Q410 285 269 256C167 232 79 304 45 185"
+            d="M28 131C12 20 144 28 224 57S400-12 449 76Q514 213 388 256C333 278 276 238 212 270S23 266 28 131"
             fill="var(--wash)"
           />
-          <path d="M67 107Q152 34 198 86T98 190Z" fill="url(#dots)" opacity=".48" />
-          <use href="#cloud" transform="translate(44 73) scale(.72)" />
-          <use href="#cloud" transform="translate(247 249) scale(.84)" />
           <path
-            d="M21 190Q63 214 96 209C178 201 136 167 116 198C90 255 253 240 294 156Q310 123 351 139"
+            d="M40 113C-12 60 70 12 160 36S328 138 354 71C367 33 306 42 324 73S424 92 438 148"
             fill="none"
-            stroke="var(--ink)"
-            stroke-dasharray="5 8"
-            stroke-width="2.5"
+            stroke="var(--blue)"
+            stroke-dasharray="6 9"
+            stroke-width="3"
           />
-          <use href="#bird" transform="translate(41 57) rotate(-11 110 90) scale(1.09)" />
-          <path d="M59 145H13M46 157H24m49 40H54" stroke="var(--ink)" stroke-width="3" />
-          <use href="#letter" transform="translate(288 98) rotate(18) scale(.72)" />
-          <use href="#phone" transform="translate(376 156) rotate(10) scale(1.08)" />
-          <use href="#tick" transform="translate(421 170) scale(1.3)" />
-          <path d="M436 73l13-12m-1 27 16-3m-37-27 4-13" stroke="var(--ink)" stroke-width="3" />
-          <use href="#spark" transform="translate(241 37)" />
-          <use href="#spark" transform="translate(316 207) scale(.68)" />
-          <use href="#spark" transform="translate(55 233) scale(.8)" />
+          <ellipse cx="233" cy="269" rx="188" ry="13" fill="var(--wash)" />
+          <use href="#page" transform="translate(132 148) rotate(-12) scale(1.23)" />
+          <use href="#phone" transform="translate(389 168) rotate(11) scale(1.14)" />
+          <use href="#post" transform="translate(262 26) rotate(14) scale(.85)" />
+          <use href="#cat" transform="translate(135 49) scale(1.23)" />
+          <use href="#checked" transform="translate(367 228) scale(1.26)" />
+          <use href="#shine" transform="translate(45 193)" />
+          <use href="#shine" transform="translate(412 48) scale(.85)" />
+          <path d="M438 111l16-7m-9 20 17 2M48 55l-7-16m-4 28-14-6" stroke="var(--ink)" stroke-width="4" />
         </svg>
       </header>
-
-      <!-- 最初に全体像を示す。ここでは時間に比例した3区間を使う。 -->
-      <section class="doc-section" id="plan" data-title="当日の流れ">
-        <div class="kicker">01　当日の流れ</div>
-        <h2>最初に、何をする会か伝える。</h2>
-        <p class="lede">好きな本を持ち寄って、1時間。自己紹介のあとは、ゆっくり本の話をします。</p>
-        <figure class="schedule">
-          <figcaption>土曜日の読書会 <span>時間配分の例</span></figcaption>
-          <div class="times"><span>14:00</span><span>14:15</span><span>14:45</span><span>15:00</span></div>
-          <div class="blocks">
+      <!-- 題材に合わせて全体像 → 条件の操作 → 記録の比較を組み替える。 -->
+      <section class="doc-section" id="roles" data-title="案内が届くまで">
+        <div class="kicker">01　全体像</div>
+        <h2>5人の読書会。案内は何通用意する？</h2>
+        <div class="prose">
+          <p>
+            森の図書館では、代表者が一緒に来る人の分も申し込みます。席は参加者全員に必要ですが、案内を受け取るのは各組の代表者です。
+          </p>
+        </div>
+        <div class="cases roles">
+          <div class="case">
+            <svg class="art" aria-hidden="true" viewBox="0 0 220 142">
+              <use href="#page" transform="translate(94 77) rotate(-10) scale(.73)" />
+              <use href="#pencil" transform="translate(150 64) rotate(32) scale(.83)" />
+              <use href="#checked" transform="translate(138 105) scale(.84)" />
+              <use href="#shine" transform="translate(38 43) scale(.56)" />
+            </svg>
             <div>
-              <svg class="art" aria-hidden="true" viewBox="-43 -45 86 90">
-                <use href="#reader" color="var(--gold)" /></svg
-              >自己紹介<b>15分</b>
-            </div>
-            <div>
-              <svg class="art" aria-hidden="true" viewBox="-48 -48 96 96">
-                <use href="#book" transform="rotate(-9)" color="var(--mint)" /></svg
-              >好きな本の紹介<b>30分</b>
-            </div>
-            <div>
-              <svg class="art" aria-hidden="true" viewBox="-50 -50 100 100"><use href="#clock" /></svg>感想交換<b
-                >15分</b
-              >
+              <span>①　受付</span>
+              <h3>参加者を数える</h3>
+              <p>申込名簿から、3組の参加人数を足します。2人、2人、1人なので、用意する席は5つです。</p>
             </div>
           </div>
+          <div class="case">
+            <svg class="art" aria-hidden="true" viewBox="0 0 220 142">
+              <use href="#list" transform="translate(83 74) rotate(-9) scale(.94)" />
+              <use href="#lens" transform="translate(127 58) rotate(-6) scale(.88)" />
+              <use href="#shine" transform="translate(167 25) scale(.6)" />
+            </svg>
+            <div>
+              <span>②　仕分け</span>
+              <h3>希望を確かめる</h3>
+              <p>
+                手紙かメールか、代表者が選んだ受け取り方を確認します。手紙を希望した組の分だけ封筒を用意します。
+              </p>
+            </div>
+          </div>
+          <div class="case">
+            <svg class="art" aria-hidden="true" viewBox="0 0 220 142">
+              <use href="#phone" transform="translate(138 74) rotate(9) scale(.74)" />
+              <use href="#post" transform="translate(44 57) rotate(-12) scale(.8)" />
+              <use href="#checked" transform="translate(153 110) scale(.74)" />
+              <use href="#shine" transform="translate(71 26) scale(.55)" />
+              <path d="M28 76h11M33 88h7m135-44 12-6m-10 16h13" stroke="var(--ink)" stroke-width="3" />
+            </svg>
+            <div>
+              <span>③　案内</span>
+              <h3>代表者に届ける</h3>
+              <p>手紙の宛名とメールの送付先を名簿と見比べます。すべての組に1通ずつ用意できたら、送ります。</p>
+            </div>
+          </div>
+        </div>
+        <div class="prose">
+          <p>
+            例えば親子2人で1組なら、必要なのは
+            <strong>席が2つ、案内が1通</strong>
+            。何を数えるかで、同じ名簿から違う答えが出ます。
+          </p>
+        </div>
+      </section>
+      <!-- 操作例。選択肢、入力の単位、結果の単位を同じ場所に置く。 -->
+      <section class="doc-section" id="delivery" data-title="受け取り方を試す">
+        <div class="kicker">02　条件を変えて試す</div>
+        <h2>手紙を希望するのは、どの組？</h2>
+        <div class="prose">
+          <p>
+            組ごとに手紙とメールを切り替えて、封筒が何通必要になるか確かめてみましょう。
+          </p>
+        </div>
+        <figure class="demo picker">
+          <figcaption>
+            森の読書会の申込名簿
+            <span>架空の3組・計5人</span>
+          </figcaption>
+          <div class="options" role="group" aria-label="各組の手紙希望。押すたびに手紙とメールを切り替えます">
+            <button type="button" data-group="空組" aria-pressed="true" aria-label="空組の手紙希望">
+              <svg class="art" aria-hidden="true" viewBox="0 0 140 88">
+                <use href="#reader" transform="translate(40 44) scale(.9)" color="var(--blue)" />
+                <use href="#reader" transform="translate(100 44) scale(.9)" color="var(--blue)" />
+              </svg>
+              <b>空組・2人</b>
+              <span>
+                <svg class="art" aria-hidden="true" viewBox="-34 -28 68 56"><use href="#letter" /></svg>
+                <b>手紙</b>
+              </span>
+            </button>
+            <button type="button" data-group="花組" aria-pressed="true" aria-label="花組の手紙希望">
+              <svg class="art" aria-hidden="true" viewBox="0 0 140 88">
+                <use href="#reader" transform="translate(40 44) scale(.9)" color="var(--peach)" />
+                <use href="#reader" transform="translate(100 44) scale(.9)" color="var(--peach)" />
+              </svg>
+              <b>花組・2人</b>
+              <span>
+                <svg class="art" aria-hidden="true" viewBox="-34 -28 68 56"><use href="#letter" /></svg>
+                <b>手紙</b>
+              </span>
+            </button>
+            <button type="button" data-group="星組" aria-pressed="false" aria-label="星組の手紙希望">
+              <svg class="art" aria-hidden="true" viewBox="0 0 140 88">
+                <use href="#reader" transform="translate(70 44) scale(.9)" color="var(--gold)" />
+              </svg>
+              <b>星組・1人</b>
+              <span>
+                <svg class="art" aria-hidden="true" viewBox="-34 -28 68 56"><use href="#letter" /></svg>
+                <b>手紙</b>
+              </span>
+            </button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="totals">
+              <div>
+                案内の合計
+                <b data-total>3通</b>
+              </div>
+              <span>＝</span>
+              <div>
+                手紙
+                <b data-paper>2通</b>
+              </div>
+              <span>＋</span>
+              <div>
+                メール
+                <b data-email>1通</b>
+              </div>
+            </div>
+            <p data-explanation>手紙は空組と花組の2通。星組にはメールで案内します。</p>
+          </div>
+          <button type="button" class="default">最初の選択に戻す</button>
         </figure>
+        <details>
+          <summary>手紙が0通でも、準備は終わり？</summary>
+          <p>
+            全組がメールを希望していれば、封筒は不要です。まだ希望を聞いていない組があれば、手紙が0通でも確認が残っています。この例では、3組とも回答済みです。
+          </p>
+        </details>
+      </section>
+      <!-- 独立した例。手順を選ぶと、2つの記録と判定を同時に更新する。 -->
+      <section class="doc-section" id="check" data-title="名簿と封筒を見比べる">
+        <div class="kicker">03　準備の進み方</div>
+        <h2>封筒が2通あれば、投函していい？</h2>
+        <div class="prose">
+          <p>
+            ここでは、
+            <strong>空組と花組が手紙を希望した場合</strong>
+            に絞ります。①から順に、名簿の組名と封筒の宛名を見比べてください。
+          </p>
+        </div>
+        <div class="demo walk">
+          <div class="phases" role="group" aria-label="封筒の準備状況">
+            <button
+              type="button"
+              aria-pressed="true"
+              data-names=""
+              data-icon="wait"
+              data-title="まず、名簿を確認"
+              data-text="手紙を希望する2組の宛名を書きます。"
+            >
+              ① 受付完了
+            </button>
+            <button
+              type="button"
+              aria-pressed="false"
+              data-names="空組"
+              data-icon="wait"
+              data-title="花組の分があと1通"
+              data-text="空組の封筒ができました。花組の封筒を用意するまで投函を待ちます。"
+            >
+              ② 準備中
+            </button>
+            <button
+              type="button"
+              aria-pressed="false"
+              data-names="空組 空組"
+              data-icon="fail"
+              data-title="2通あるのに、花組の分がない"
+              data-text="空組宛てが2通あります。片方を花組宛てに書き直します。"
+            >
+              ③ 宛名が重複
+            </button>
+            <button
+              type="button"
+              aria-pressed="false"
+              data-names="空組 花組"
+              data-icon="checked"
+              data-title="1組に1通ずつ。これで投函できます"
+              data-text="空組と花組の両方に封筒があります。星組にはメールで送ります。"
+            >
+              ④ 照合完了
+            </button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="ledgers">
+              <figure>
+                <figcaption>
+                  申込名簿
+                  <span>手紙希望 2組</span>
+                </figcaption>
+                <ul>
+                  <li>
+                    <svg class="art" aria-hidden="true" viewBox="-43 -43 86 86">
+                      <use href="#reader" color="var(--blue)" />
+                    </svg>
+                    空組
+                  </li>
+                  <li>
+                    <svg class="art" aria-hidden="true" viewBox="-43 -43 86 86">
+                      <use href="#reader" color="var(--peach)" />
+                    </svg>
+                    花組
+                  </li>
+                </ul>
+              </figure>
+              <figure>
+                <figcaption>
+                  用意した封筒
+                  <span data-count>0通</span>
+                </figcaption>
+                <ul data-letters>
+                  <li>まだありません</li>
+                </ul>
+              </figure>
+            </div>
+            <div class="verdict">
+              <svg class="art" aria-hidden="true" viewBox="-32 -32 64 64"><use href="#wait" /></svg>
+              <div>
+                <strong>まず、名簿を確認</strong>
+                <p>手紙を希望する2組の宛名を書きます。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="prose">
+          <h3>通数だけでは見落とすこと</h3>
+          <p>
+            空組宛ての封筒を2通作ってしまうと、花組には案内が届きません。投函する前に、
+            <strong>手紙を希望した組に、1通ずつあるか</strong>
+            を確かめます。
+          </p>
+        </div>
+        <details>
+          <summary>封筒を書いたあとに、希望が変わったら？</summary>
+          <p>
+            まず名簿の受け取り方を直します。次に、その組の封筒を取り出し、メールの送付先に移します。両方の一覧を見比べると、二重に案内するのを防げます。
+          </p>
+        </details>
       </section>
       <!-- 比較は同じ題材で。切り替えが不要ならこのセクションごと省ける。 -->
       <section class="doc-section" id="compare" data-title="案内を見比べる">
-        <div class="kicker">02　案内のまとめ方</div>
+        <div class="kicker">04　案内のまとめ方</div>
         <h2>集合場所は、どのメールに書いてあった？</h2>
-        <p class="lede">参加する人の立場で、案内の送り方を切り替えてみましょう。</p>
+        <p class="intro">参加する人の立場で、案内の送り方を切り替えてみましょう。</p>
         <div class="demo" data-mode="separate">
           <div class="switch" role="group" aria-label="案内の送り方">
             <button type="button" aria-pressed="true" data-view="separate">3通に分ける</button>
@@ -1067,7 +1612,11 @@
                 <use href="#letter" transform="translate(269 48) rotate(10) scale(1.33)" />
                 <path d="M130 90h64" stroke="var(--peach)" stroke-width="6" />
               </svg>
-              <div class="labels"><span>日時</span><strong>場所</strong><span>持ち物</span></div>
+              <div class="labels">
+                <span>日時</span>
+                <strong>場所</strong>
+                <span>持ち物</span>
+              </div>
               <p>3通の中から、場所を知らせたメールを探します。</p>
             </div>
             <div class="together">
@@ -1085,65 +1634,29 @@
         <!-- 説明文の例。図で見せた違いから一歩進めて、場面と理由を段落で説明する。 -->
         <div class="prose">
           <h3>予定が変わったときも、迷わずに済む理由</h3>
-          <p>当日の朝、雨で集合場所が変わったとします。「入口からロビーに変更します」とだけ届いたら、何時に集まるのか、前のメールを探すことになります。</p>
-          <p>そこで、変更した場所を先頭に書き、日時と持ち物も同じメールに添えます。出かける直前の人は、<strong>最後の1通を読めば、何を持ってどこへ行くか</strong>が分かります。</p>
+          <p>
+            当日の朝、雨で集合場所が変わったとします。「入口からロビーに変更します」とだけ届いたら、何時に集まるのか、前のメールを探すことになります。
+          </p>
+          <p>
+            そこで、変更した場所を先頭に書き、日時と持ち物も同じメールに添えます。出かける直前の人は、
+            <strong>最後の1通を読めば、何を持ってどこへ行くか</strong>
+            が分かります。
+          </p>
         </div>
       </section>
-      <!-- 見出しだけでも要点が伝わるよう、絵と短い文を組み合わせる。 -->
       <section class="doc-section" id="invite" data-title="案内の見本">
-        <div class="kicker">03　案内の見本</div>
-        <h2>最初の案内で伝える3つのこと。</h2>
-        <div class="cases">
-          <div class="case">
-            <svg class="art" aria-hidden="true" viewBox="0 0 220 138">
-              <use href="#bird" transform="translate(26 16) scale(.64)" />
-              <use href="#clock" transform="translate(159 87) scale(.86)" />
-              <use href="#spark" transform="translate(175 34) scale(.7)" />
-            </svg>
-            <div>
-              <span>いつ？</span>
-              <h3>土曜の14時から</h3>
-              <p>15時に終わります。</p>
-            </div>
-          </div>
-          <div class="case">
-            <svg class="art" aria-hidden="true" viewBox="0 0 220 138">
-              <g stroke="var(--ink)" stroke-width="3.2" fill="var(--paper)">
-                <path d="M52 59H168V116H52Z" />
-                <path d="M39 60 110 19 181 60Z" fill="var(--peach)" />
-                <path d="M94 116V81H126V116" fill="var(--gold)" />
-                <path d="M64 75h18v23H64ZM138 75h18v23h-18Z" fill="var(--sky)" />
-                <path d="M40 117H182" />
-                <circle cx="110" cy="43" r="8" fill="var(--paper)" />
-              </g>
-              <use href="#cloud" transform="translate(146 32) scale(.55)" />
-            </svg>
-            <div>
-              <span>どこで？</span>
-              <h3>森の図書館</h3>
-              <p>正面入口に集合です。</p>
-            </div>
-          </div>
-          <div class="case">
-            <svg class="art" aria-hidden="true" viewBox="0 0 220 138">
-              <use href="#book" transform="translate(123 66) rotate(20) scale(1.28)" color="var(--blue)" />
-              <use href="#book" transform="translate(87 72) rotate(-12) scale(1.28)" color="var(--mint)" />
-              <use href="#spark" transform="translate(50 33)" />
-              <use href="#spark" transform="translate(172 88) scale(.72)" />
-            </svg>
-            <div>
-              <span>何を持っていく？</span>
-              <h3>好きな本を1冊</h3>
-              <p>読みかけの本も歓迎です。</p>
-            </div>
-          </div>
-        </div>
-        <!-- 説明と区別して、実際に読み手が受け取る文章を見せる。 -->
+        <div class="kicker">05　案内の見本</div>
         <div class="prose">
-          <h3>雨で集合場所が変わったら、こう書きます</h3>
+          <h2>雨で集合場所が変わったら、こう書きます。</h2>
           <blockquote class="message">
-            <p><strong>今日の読書会は、森の図書館のロビーに集合です。</strong><br />雨のため、正面入口から建物の中に変更しました。時間は予定どおり14時から15時までです。</p>
-            <p>好きな本を1冊お持ちください。読みかけでも大丈夫です。気に入った一節があれば、ぜひ聞かせてください。</p>
+            <p>
+              <strong>今日の読書会は、森の図書館のロビーに集合です。</strong>
+              <br />
+              雨のため、正面入口から建物の中に変更しました。時間は予定どおり14時から15時までです。
+            </p>
+            <p>
+              好きな本を1冊お持ちください。読みかけでも大丈夫です。気に入った一節があれば、ぜひ聞かせてください。
+            </p>
           </blockquote>
         </div>
         <details>
@@ -1151,10 +1664,121 @@
           <p>手ぶらで来て、みんなのおすすめを聞くだけでも楽しめます。</p>
         </details>
       </section>
+      <!-- 時間軸。ここでは時間に比例した3区間を使う。 -->
+      <section class="doc-section" id="plan" data-title="当日の流れ">
+        <div class="kicker">06　当日の流れ</div>
+        <h2>当日は、好きな本を囲んで1時間。</h2>
+        <div class="prose">
+          <p>14時に図書館のロビーに集合します。5人で30分を分けると、本の紹介は1人あたり約6分です。</p>
+        </div>
+        <figure class="schedule">
+          <figcaption>
+            土曜日の読書会
+            <span>時間配分の例</span>
+          </figcaption>
+          <div class="times">
+            <span>14:00</span>
+            <span>14:15</span>
+            <span>14:45</span>
+            <span>15:00</span>
+          </div>
+          <div class="blocks">
+            <div>
+              <svg class="art" aria-hidden="true" viewBox="-43 -45 86 90">
+                <use href="#reader" color="var(--gold)" />
+              </svg>
+              自己紹介
+              <b>15分</b>
+            </div>
+            <div>
+              <svg class="art" aria-hidden="true" viewBox="-48 -48 96 96">
+                <use href="#book" transform="rotate(-9)" color="var(--mint)" />
+              </svg>
+              好きな本の紹介
+              <b>30分</b>
+            </div>
+            <div>
+              <svg class="art" aria-hidden="true" viewBox="-50 -50 100 100"><use href="#clock" /></svg>
+              感想交換
+              <b>15分</b>
+            </div>
+          </div>
+        </figure>
+      </section>
       <footer>架空の読書会を使った作例　·　Toshi Design System</footer>
     </main>
+    <template id="envelope-icon">
+      <svg class="art" aria-hidden="true" viewBox="-36 -26 72 52"><use href="#letter" /></svg>
+    </template>
     <script>
-      document.querySelectorAll(".demo").forEach((demo) => {
+      // 手紙を希望する組を数える。名簿や選択はページの外へ送らない。
+      document.querySelectorAll(".picker").forEach((picker) => {
+        const options = [...picker.querySelectorAll(".options button")];
+        const defaults = options.map((button) => button.getAttribute("aria-pressed"));
+        function update() {
+          const paper = [],
+            email = [];
+          options.forEach((button) => {
+            const byPost = button.getAttribute("aria-pressed") === "true";
+            (byPost ? paper : email).push(button.dataset.group);
+            button.querySelector("span use").setAttribute("href", byPost ? "#letter" : "#screen");
+            button.querySelector("span b").textContent = byPost ? "手紙" : "メール";
+          });
+          picker.querySelector("[data-total]").textContent = options.length + "通";
+          picker.querySelector("[data-paper]").textContent = paper.length + "通";
+          picker.querySelector("[data-email]").textContent = email.length + "通";
+          picker.querySelector("[data-explanation]").textContent =
+            paper.length === 0
+              ? "全組がメールを希望しています。封筒は不要です。"
+              : email.length === 0
+                ? "全組が手紙を希望しています。1組に1通ずつ、" + paper.length + "通の封筒を用意します。"
+                : "手紙は" +
+                  paper.join("と") +
+                  "の" +
+                  paper.length +
+                  "通。" +
+                  email.join("と") +
+                  "にはメールで案内します。";
+        }
+        options.forEach((button) =>
+          button.addEventListener("click", () => {
+            button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+            update();
+          }),
+        );
+        picker.querySelector(".default").addEventListener("click", () => {
+          options.forEach((button, index) => button.setAttribute("aria-pressed", defaults[index]));
+          update();
+        });
+        update();
+      });
+      // 各段階の表示だけを切り替える。別の図の選択状態には依存しない。
+      document.querySelectorAll(".walk").forEach((walk) => {
+        const steps = [...walk.querySelectorAll(".phases button")];
+        const panel = walk.querySelector(".verdict");
+        function select(step) {
+          const names = step.dataset.names.split(" ").filter(Boolean);
+          steps.forEach((b) => b.setAttribute("aria-pressed", String(b === step)));
+          walk.querySelector("[data-count]").textContent = names.length + "通";
+          const list = walk.querySelector("[data-letters]");
+          list.replaceChildren();
+          for (const name of names.length ? names : [""]) {
+            const row = document.createElement("li");
+            if (name) row.append(document.getElementById("envelope-icon").content.cloneNode(true));
+            row.append(name ? name + "宛て" : "まだありません");
+            list.append(row);
+          }
+          panel.querySelector("use").setAttribute("href", "#" + step.dataset.icon);
+          panel.querySelector("strong").textContent = step.dataset.title;
+          panel.querySelector("p").textContent = step.dataset.text;
+        }
+        steps.forEach((step) => step.addEventListener("click", () => select(step)));
+        select(steps[0]);
+      });
+    </script>
+
+    <script>
+      document.querySelectorAll(".demo[data-mode]").forEach((demo) => {
         const choices = demo.querySelectorAll("[data-view]");
         choices.forEach((button) =>
           button.addEventListener("click", () => {

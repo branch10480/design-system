@@ -980,7 +980,7 @@ ul.linklist a .chev { color: var(--text-3); }
 <!-- ============================ Home ============================ -->
 <main class="page is-active" data-page="home">
   <section class="hero">
-    <p class="eyebrow">Design System · v0.14.0</p>
+    <p class="eyebrow">Design System · v0.15.0</p>
     <h1>ドキュメントのための、<br>静かなデザインシステム。</h1>
     <p class="abstract">
       Apple Developer Documentation のデザイン言語をベースにした、
@@ -1512,17 +1512,19 @@ ul.linklist a .chev { color: var(--text-3); }
 
     <section class="doc-section" id="patterns--illustrated" data-sec="illustrated" data-title="イラスト版">
       <h2>イラスト版</h2>
-      <p class="lede">説明資料の標準パターン。冒頭の一枚絵と短い結論で全体を伝え、各節の図やイラストで「何がどう変わるか」を見せる。</p>
+      <p class="lede">説明資料の標準パターン。最初に一枚絵と結論を置き、全体の流れ、条件を変えられる例、判断の理由へ進む。作例では、同じ読書会の名簿を使って人数・組数・通数の違いを説明する。</p>
       <ul class="linklist">
-        <li><a href="illustrated.html"><span>イラスト版を開く　読書会の案内</span><span class="chev">›</span></a></li>
+        <li><a href="illustrated.html"><span>イラスト版を開く　読書会の案内は何通？</span><span class="chev">›</span></a></li>
+        <li><a href="illustrated.html#delivery"><span>条件を変えて、手紙とメールの内訳を見る</span><span class="chev">›</span></a></li>
+        <li><a href="illustrated.html#check"><span>段階を切り替えて、名簿と封筒を見比べる</span><span class="chev">›</span></a></li>
       </ul>
       <ol class="steps">
-        <li><div><strong>結論を絵にする。</strong> 題材に合う人物や道具を描き、同じ役割には同じ色と形を使う。</div></li>
-        <li><div><strong>具体例で見せる。</strong> 順序には時間軸、変化には同じ場面の切り替え、選択肢には絵と短い説明を使う。</div></li>
-        <li><div><strong>理由は段落で説明する。</strong> 図から読み取りにくい背景や判断の理由を短く書く。読み手に届く文面の例は本文と分けて示す。</div></li>
-        <li><div><strong>補足は折りたたむ。</strong> 判断に必要な注意点は常に見せ、詳しい根拠や例外は開いて読めるようにする。</div></li>
+        <li><div><strong>全体像を描く。</strong> 冒頭の絵に出てきた人や道具を各場面でも使い、誰が、何を受け取り、何を作るかを矢印と短い文でつなぐ。</div></li>
+        <li><div><strong>具体例を動かす。</strong> 条件を変えると何が変わり、何が変わらないかを並べる。数値には「人・組・通」のように単位を添える。</div></li>
+        <li><div><strong>判断の根拠を見せる。</strong> 何と何を比べるかを明記する。途中で止まる例も入れ、どこまで進んだか、何を直せば再開できるかを示す。</div></li>
+        <li><div><strong>理由は短い段落で補う。</strong> 本文と文例は15px、行間は1.6倍。判断に必要な注意点を見える位置に残し、詳しい例外を折りたたむ。</div></li>
       </ol>
-      <p>テンプレート内の SVG と作例は題材に合わせて差し替える。説明文と操作には共通トークンを使い、挿絵の色は専用の CSS 変数にまとめている。</p>
+      <p>章数は自由。題材に合う部品だけを選ぶ。条件の切り替えには <code class="inline">.picker</code>、段階の比較には <code class="inline">.walk</code> を使う。各部品のHTMLと対応するスクリプトを一緒に移し、必要なSVG部品も残す。</p>
     </section>
 
     <section class="doc-section" id="patterns--single-page" data-sec="single-page" data-title="フォーマル版">
@@ -1619,6 +1621,7 @@ ul.linklist a .chev { color: var(--text-3); }
       <table class="params">
         <thead><tr><th>バージョン</th><th>日付</th><th>変更</th></tr></thead>
         <tbody>
+          <tr><td class="param">v0.15.0</td><td class="type">2026-12-24</td><td>イラスト版に役割の流れ、条件別の集計、段階ごとの比較を追加。本文と文例は15px、等幅文字は PlemolJP Console NF 優先を維持。</td></tr>
           <tr><td class="param">v0.14.0</td><td class="type">2026-12-24</td><td>本体とフォーマル版では Andale Mono を優先。代替フォント、文字サイズ、イラスト版は変更しない。</td></tr>
           <tr><td class="param">v0.13.0</td><td class="type">2026-12-23</td><td>説明用のイラスト版を追加。従来のシングルページはフォーマル版として同じファイルとリンクで利用できる。</td></tr>
           <tr><td class="param">v0.12.0</td><td class="type">2026-12-09</td><td>Agents / Ghostty のライト・ダーク配色に合わせ、背景・文字・操作色・ステータス色を更新。リンク、補助文字、ライトの緑と橙は読みやすさを考慮して調整した。色見本と single-page テンプレートも同期。</td></tr>

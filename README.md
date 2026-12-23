@@ -7,7 +7,7 @@ Apple Developer Documentation のデザイン言語をベースにした、調�
 ## ファイル
 
 - [`design-system.html`](./design-system.html) — デザインシステム本体。リファレンスであると同時に「コピペ元」として機能する単一 HTML
-- [イラスト版](./illustrated.html) — 説明資料の標準。架空の読書会を例に、一枚絵、時間軸、切り替え比較、場面ごとの挿絵、理由を伝える段落、案内文の見本を収録。題材に合わせて絵と内容を差し替え、不要な節は省く。単体で開けるように SVG と CSS、JavaScript を内蔵
+- [イラスト版](./illustrated.html) — 説明資料の標準。架空の読書会を例に、一枚絵、役割の流れ、操作できる集計と比較、理由を伝える段落、文例、時間軸を収録。SVG・CSS・JavaScript を内蔵し、単体で開ける。
 - [フォーマル版](./single-page.html) — 硬めの資料やイラストなしの指定に使う従来のテンプレート。1 カラムとフローティングメニューの構成
 - [`index.html`](./index.html) — GitHub Pages のルート URL から `design-system.html` へリダイレクトするだけのランディング
 - [`fonts/`](./fonts/) — 代替用の UDEV Gothic 35LG（woff2 と OFL ライセンス）。旧 JetBrains Mono の woff2 と `OFL.txt` は既存の成果物との互換性のため残す。
@@ -39,11 +39,27 @@ Apple Developer Documentation のデザイン言語をベースにした、調�
 
 詳細は `#/guidelines` を参照。
 
+### イラスト版の組み立て方
+
+冒頭で結論を伝え、同じ具体例を使って「何を受け取るか」「どう決めるか」「どんな結果が残るか」をたどる。章は題材に合わせて選び、挿絵・内容・数値を差し替える。説明文は15px、行間は1.6倍。
+
+| 伝えたいこと | 作例と使う部品 |
+| --- | --- |
+| 役割と順序 | [案内が届くまで](./illustrated.html#roles) の `.cases.roles`。同じ絵を使い、狭い画面では矢印も縦にする |
+| 条件と結果 | [受け取り方](./illustrated.html#delivery) の `.picker`。どの入力が変わったかを、集計値と単位で示す |
+| 途中の状態と判断 | [名簿と封筒](./illustrated.html#check) の `.walk`。比較する2つの記録と次の行動を並べる |
+| 変更前後と理由 | [案内の比較](./illustrated.html#compare) の `.demo[data-mode]` と `.prose`。理由は段落で補う |
+| 読み手に届く文章と時間配分 | [文例](./illustrated.html#invite) の `.message` と [時間軸](./illustrated.html#plan) の `.schedule` |
+
+各操作例は独立している。必要な節だけを残す場合は、対応するスクリプトとSVGの定義、封筒を使う場合は `#envelope-icon` も残す。節の `id` と `data-title` を設定すると目次が追従する。
+
 ## バージョニング
 
 semver で管理する。トークンの値変更は minor、トークン名の変更・削除は major（成果物側が名前で参照しているため breaking）。
 
-現在の版は `v0.14.0`。本体とフォーマル版で Andale Mono を優先する。日本語の代替フォント、文字サイズ、イラスト版は変更しない。
+現在の版は `v0.15.0`。イラスト版に役割の流れ、条件別の集計、段階ごとの比較を追加した。
+
+v0.14.0 では、本体とフォーマル版で Andale Mono を優先する。日本語の代替フォント、文字サイズ、イラスト版は変更しない。
 
 v0.13.0 では、イラスト版を独立したパターンとして追加した。既存の `single-page.html` と共通の配色は変更していない。
 
