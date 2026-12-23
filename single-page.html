@@ -38,13 +38,8 @@
    ============================================================ */
 
 /* ============================================================
-   Fonts — 同梱するのは UDEV Gothic 35LG だけ（design-system リポジトリ同梱 / OFL、
-   v0.6.0 で JetBrains Mono から移行）
-   2026-09-03（v0.9.0）に mono の第一候補は Apple SF Mono へ移した
-   （下の --font-mono 参照）が、SF Mono はライセンス上 woff2 として同梱できない
-   ため system stack として参照するだけで、ここに @font-face は増えていない。
-   このブロックが供給するのはあくまで UDEV Gothic の woff2 で、SF Mono 未
-   インストール環境の欧文フォールバックと和文 per-glyph fallback を担う。
+   Fonts — Andale Mono は端末のフォントを使う。ここでは代替用の
+   UDEV Gothic 35LG（OFL）のみ読み込む。
    このファイルを他リポジトリへコピーしても動くよう GitHub Pages
    の絶対 URL で参照する（リポジトリ内なら fonts/… の相対でも可）。
    オフライン時はシステム mono へフォールバックする。
@@ -111,21 +106,8 @@
                "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue",
                "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
-  /* 2026-09-03（v0.9.0）に mono の先頭を Apple SF Mono へ移した。
-     ⚠️ SF Mono は **woff2 として同梱できない**（Apple のフォントライセンスが
-     再配布と改変を禁じている）ので、同梱するのは従来どおり UDEV Gothic だけで、
-     SF Mono は system stack として参照する。この並び順には意味がある:
-       1. "SF Mono"        … SF Mono をインストール済みの Mac（castle 管理下）で確実に効く
-       2. ui-monospace     … Safari / WebKit ではこれが SF Mono に解決されるので、
-                             SF Mono 未インストールの Mac でも SF Mono で描ける
-                             （Chrome on macOS の ui-monospace は Menlo に解決される
-                             ため、1 番手に "SF Mono" を置く意味がある）
-       3. "SFMono-Regular" … PostScript 名で引く実装向けの保険
-       4. UDEV Gothic 35LG … リポジトリ同梱 woff2。**SF Mono は日本語グリフを持たない**
-                             ので、和文は per-glyph fallback でここが拾う。SF Mono が
-                             無い環境（他人の Mac / Windows）では欧文もここが担う
-       5. Menlo 以降       … macOS 標準の最終保険 */
-  --font-mono: "SF Mono", ui-monospace, "SFMono-Regular",
+  /* 英数字は Andale Mono を優先し、使えない端末や文字では従来の候補へ戻す。 */
+  --font-mono: "Andale Mono", "SF Mono", ui-monospace, "SFMono-Regular",
                "UDEV Gothic 35LG", "UDEV Gothic 35NFLG",
                Menlo, Monaco, Consolas, monospace;
   /* コードブロックのウェイト。旧 JetBrains Mono 時代は dark で Medium(500) に
@@ -557,7 +539,7 @@ ol.steps ul li, ol.steps ol li { margin: 4px 0; line-height: 1.55; }
       調査レポートや仕様書を 1 枚で公開するときのテンプレート。
     </p>
     <div class="meta">
-      <span><strong>Base</strong> Toshi Design System v0.12.0</span>
+      <span><strong>Base</strong> Toshi Design System v0.14.0</span>
       <span><strong>構成</strong> 1 カラム · 最大 1040px</span>
       <span><strong>Nav</strong> フローティングメニューのみ</span>
     </div>

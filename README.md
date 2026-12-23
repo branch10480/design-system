@@ -10,11 +10,11 @@ Apple Developer Documentation のデザイン言語をベースにした、調�
 - [イラスト版](./illustrated.html) — 説明資料の標準。架空の読書会を例に、一枚絵、時間軸、切り替え比較、場面ごとの挿絵、理由を伝える段落、案内文の見本を収録。題材に合わせて絵と内容を差し替え、不要な節は省く。単体で開けるように SVG と CSS、JavaScript を内蔵
 - [フォーマル版](./single-page.html) — 硬めの資料やイラストなしの指定に使う従来のテンプレート。1 カラムとフローティングメニューの構成
 - [`index.html`](./index.html) — GitHub Pages のルート URL から `design-system.html` へリダイレクトするだけのランディング
-- [`fonts/`](./fonts/) — リポジトリ同梱の UDEV Gothic 35LG（woff2 3 ウェイト + OFL ライセンス `LICENSE-UDEVGothic.txt`）。コード・mono 表示用に `@font-face` で参照する。旧 JetBrains Mono の woff2 + `OFL.txt` は過去成果物が絶対 URL で参照し続けているため残置。**mono の第一候補は Apple SF Mono だが、Apple のフォントライセンス上 woff2 として同梱できないため system stack として参照するのみで、ここには含まれない**（同梱するのはあくまで UDEV Gothic だけ）
+- [`fonts/`](./fonts/) — 代替用の UDEV Gothic 35LG（woff2 と OFL ライセンス）。旧 JetBrains Mono の woff2 と `OFL.txt` は既存の成果物との互換性のため残す。
 
 ## 特徴
 
-- **単一ファイル + 同梱フォントで完結** — 外部 CDN への依存なし。フォントはシステムフォントとリポジトリ同梱の UDEV Gothic 35LG（英数字 = JetBrains Mono 由来 / 日本語 = BIZ UD ゴシック由来）のみ。**ただし mono の第一候補である Apple SF Mono だけは例外で、ライセンス上同梱できないため system stack として参照する**（SF Mono 未インストールの環境では UDEV Gothic にフォールバックする）。`:root` のトークンブロックをコピーすれば新しい成果物が同じ見た目になる（他リポジトリの成果物からは GitHub Pages の絶対 URL `https://branch10480.github.io/design-system/fonts/…` でフォント参照可）
+- **単一ファイル + 同梱フォントで完結** — 外部 CDN への依存なし。本体とフォーマル版の等幅文字は端末の Andale Mono を優先し、既存のシステムフォントと UDEV Gothic 35LG を代替候補にする。イラスト版の PlemolJP Console NF は変更しない。
 - **ライト / ダーク自動対応** — 色は CSS 変数（トークン）で管理。OS の外観設定に追従し、ナビ右上のトグルで手動切り替え（自動 / ライト / ダーク）も可能。Agents と Ghostty に合わせ、背景はライト `#FCFCFC`、ダーク `#000000`。ダークのカードは `#111111`、コード枠は `#101010`。補助文字・リンク・ライトの緑と橙は、文字の読みやすさを優先して調整する
 - **Apple Docs の語彙** — [swift-docc-render](https://github.com/swiftlang/swift-docc-render)（developer.apple.com ドキュメントの実レンダラー）にある eyebrow / abstract / aside / availability などのレイアウト語彙を踏襲
 - **SPA 構成** — ハッシュルーティング（`#/カテゴリ/セクション`）でトップのカテゴリカード → 詳細ページ（左サイドバー + コンテンツの 2 カラム）へ遷移。ページ内はフローティングアンカーメニュー（スクロール連動）で移動できる
@@ -43,7 +43,9 @@ Apple Developer Documentation のデザイン言語をベースにした、調�
 
 semver で管理する。トークンの値変更は minor、トークン名の変更・削除は major（成果物側が名前で参照しているため breaking）。
 
-現在の版は `v0.13.0`。イラスト版を独立したパターンとして追加。既存の `single-page.html` と共通の配色は変更していない。
+現在の版は `v0.14.0`。本体とフォーマル版で Andale Mono を優先する。日本語の代替フォント、文字サイズ、イラスト版は変更しない。
+
+v0.13.0 では、イラスト版を独立したパターンとして追加した。既存の `single-page.html` と共通の配色は変更していない。
 
 v0.12.0 では、背景・文字・操作色・ステータス色を Agents / Ghostty の配色に合わせた。暗い面の境界は Ghostty の分割線と同じ `#262626` にする。リンクのダーク色、ライトの補助文字と緑・橙は、薄いバッジなどでも読めるよう調整している。コードの構文色はライトのコメント色を除いて維持し、本体とテンプレート、色見本、コピー用サンプルを同期した。
 
