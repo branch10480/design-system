@@ -31,15 +31,9 @@
 </script>
 <style>
 /* ============================================================
-   Fonts — 同梱するのは UDEV Gothic 35LG だけ（リポジトリ同梱・OFL ライセンス）
-   2026-07-04 に JetBrains Mono から移行（v0.6.0）。英数字 = JetBrains Mono 由来 +
-   日本語 = BIZ UD ゴシック由来を単一フォントで供給する。旧 JetBrainsMono-*.woff2 は
-   過去に生成した成果物が絶対 URL で参照し続けているため削除しない。
-   2026-09-03（v0.9.0）に mono の第一候補は Apple SF Mono へ移した
-   （下の --font-mono 参照）が、SF Mono はライセンス上 woff2 として同梱できない
-   ため system stack として参照するだけで、ここに @font-face は増えていない。
-   このブロックが供給するのはあくまで UDEV Gothic の woff2 で、SF Mono 未
-   インストール環境の欧文フォールバックと和文 per-glyph fallback を担う。
+   Fonts — Andale Mono は端末のフォントを使う。ここでは代替用の
+   UDEV Gothic 35LG（OFL）のみ読み込む。旧 JetBrainsMono-*.woff2 は
+   過去の成果物の絶対 URL 参照を保つため残す。
    woff2 は fonts/ から相対参照する。
    他リポジトリの成果物から使う場合は GitHub Pages の絶対 URL
    https://branch10480.github.io/design-system/fonts/… に書き換える。
@@ -107,21 +101,8 @@
                "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue",
                "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
-  /* 2026-09-03（v0.9.0）に mono の先頭を Apple SF Mono へ移した。
-     ⚠️ SF Mono は **woff2 として同梱できない**（Apple のフォントライセンスが
-     再配布と改変を禁じている）ので、同梱するのは従来どおり UDEV Gothic だけで、
-     SF Mono は system stack として参照する。この並び順には意味がある:
-       1. "SF Mono"        … SF Mono をインストール済みの Mac（castle 管理下）で確実に効く
-       2. ui-monospace     … Safari / WebKit ではこれが SF Mono に解決されるので、
-                             SF Mono 未インストールの Mac でも SF Mono で描ける
-                             （Chrome on macOS の ui-monospace は Menlo に解決される
-                             ため、1 番手に "SF Mono" を置く意味がある）
-       3. "SFMono-Regular" … PostScript 名で引く実装向けの保険
-       4. UDEV Gothic 35LG … リポジトリ同梱 woff2。**SF Mono は日本語グリフを持たない**
-                             ので、和文は per-glyph fallback でここが拾う。SF Mono が
-                             無い環境（他人の Mac / Windows）では欧文もここが担う
-       5. Menlo 以降       … macOS 標準の最終保険 */
-  --font-mono: "SF Mono", ui-monospace, "SFMono-Regular",
+  /* 英数字は Andale Mono を優先し、使えない端末や文字では従来の候補へ戻す。 */
+  --font-mono: "Andale Mono", "SF Mono", ui-monospace, "SFMono-Regular",
                "UDEV Gothic 35LG", "UDEV Gothic 35NFLG",
                Menlo, Monaco, Consolas, monospace;
   /* コードブロックのウェイト。旧 JetBrains Mono 時代は dark で Medium(500) に
@@ -999,7 +980,7 @@ ul.linklist a .chev { color: var(--text-3); }
 <!-- ============================ Home ============================ -->
 <main class="page is-active" data-page="home">
   <section class="hero">
-    <p class="eyebrow">Design System · v0.13.0</p>
+    <p class="eyebrow">Design System · v0.14.0</p>
     <h1>ドキュメントのための、<br>静かなデザインシステム。</h1>
     <p class="abstract">
       Apple Developer Documentation のデザイン言語をベースにした、
@@ -1163,7 +1144,7 @@ ul.linklist a .chev { color: var(--text-3); }
 
     <section class="doc-section" id="foundations--typography" data-sec="typography" data-title="タイポグラフィ">
       <h2>タイポグラフィ</h2>
-      <p class="lede">SF Pro（system-ui）を中心に、日本語は Hiragino Sans へフォールバック。mono だけはリポジトリ同梱の UDEV Gothic 35LG（OFL。英数字 = JetBrains Mono 由来 / 日本語 = BIZ UD ゴシック由来）を <code class="inline">@font-face</code> で読み込む。本文は 15px / 1.47、字間 −0.022em（Apple の基準 17px 系を 9 割弱に縮めた高密度設定）。見出し（Hero / Title 1〜3）だけは Apple の実寸のまま据え置き、Headline 以下の本文系トークンを v0.10.0 で 1pt 上げている。</p>
+      <p class="lede">本文は SF Pro（system-ui）、日本語は Hiragino Sans が基本。等幅では Andale Mono を優先し、同梱の UDEV Gothic 35LG などで不足する文字を補う。本文は 15px / 1.47、字間 −0.022em（Apple の基準 17px 系を 9 割弱に縮めた高密度設定）。見出し（Hero / Title 1〜3）だけは Apple の実寸のまま据え置き、Headline 以下の本文系トークンを v0.10.0 で 1pt 上げている。</p>
       <div class="demo">
         <div class="type-row"><span class="lbl">Hero · 40/600</span><span class="tt-hero">静かで、正確に。</span></div>
         <div class="type-row"><span class="lbl">Title 1 · 29/600</span><span class="tt-t1">ページタイトル</span></div>
@@ -1323,7 +1304,7 @@ ul.linklist a .chev { color: var(--text-3); }
 
     <section class="doc-section" id="components--code" data-sec="code" data-title="コード">
       <h2>コード</h2>
-      <p class="lede">フォントはリポジトリ同梱の UDEV Gothic 35LG。コードブロックは 14px、テーブル内の mono も 14px を標準にし、ダークでは muted syntax で発光感を抑える（旧 JBM 時代の Medium(500) 持ち上げは、UDEV Gothic に 500 が無いため v0.6.0 で廃止）。コピーボタンは JS が全 <code class="inline">pre.listing</code> に自動付与し、ブロックへのホバーでフェード表示 → クリックでコード全文をクリップボードへコピーする（タッチデバイスでは常時表示）。</p>
+      <p class="lede">フォントは Andale Mono を優先する。コードブロックとテーブル内の等幅文字は 14px。ダークでは構文の色を落ち着かせる。コピーボタンは全 <code class="inline">pre.listing</code> に自動で付き、ホバーすると表示される。タッチデバイスでは常時表示する。</p>
 <pre class="listing"><span class="k">import</span> <span class="t">SwiftUI</span>
 
 <span class="c">/// プロフィールカードを表示するビュー</span>
@@ -1638,6 +1619,7 @@ ul.linklist a .chev { color: var(--text-3); }
       <table class="params">
         <thead><tr><th>バージョン</th><th>日付</th><th>変更</th></tr></thead>
         <tbody>
+          <tr><td class="param">v0.14.0</td><td class="type">2026-12-24</td><td>本体とフォーマル版では Andale Mono を優先。代替フォント、文字サイズ、イラスト版は変更しない。</td></tr>
           <tr><td class="param">v0.13.0</td><td class="type">2026-12-23</td><td>説明用のイラスト版を追加。従来のシングルページはフォーマル版として同じファイルとリンクで利用できる。</td></tr>
           <tr><td class="param">v0.12.0</td><td class="type">2026-12-09</td><td>Agents / Ghostty のライト・ダーク配色に合わせ、背景・文字・操作色・ステータス色を更新。リンク、補助文字、ライトの緑と橙は読みやすさを考慮して調整した。色見本と single-page テンプレートも同期。</td></tr>
           <tr><td class="param">v0.11.0</td><td class="type">2026-11-19</td><td>ライトの面を castle の <code class="inline">1b0d1139</code>（2026-11-18）に合わせた。背景は <code class="inline">#FDFDF7</code>、補助面は <code class="inline">#F8F8F2</code>、境界は <code class="inline">#DEDED9</code> / 黒12%。カード・パネルは白を維持し、コード枠も白へ変更。文字・操作色・ステータス・構文色・ダークのトークン・フォントは変更していない。本体と <code class="inline">single-page.html</code>、色見本、コピー用サンプルを同期した。ダーク比較見本の見出しは見本内の文字色を継承する。表示確認で見つかった既存の崩れも修正し、スマートフォンではナビを 2 段、本文と文字見本を 1 カラムにする。表は <code class="inline">.table-wrap</code> 内だけ横スクロールし、長いインラインコードとマテリアル見本も狭い幅で欠けないようにした。</td></tr>
